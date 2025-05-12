@@ -45,6 +45,6 @@
 
 
   --breakpoint-tablet: 40rem;   /* 640px */
-  --breakpoint-laptop: 64rem;   /* 1024px */
+  --breakpoint-laptop: 70rem;   /* 1024px */
   --breakpoint-desktop: 80rem;  /* 1280px */
 }
