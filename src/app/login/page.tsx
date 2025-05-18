@@ -1,7 +1,12 @@
+'use client';
 import React from 'react';
 import Link from 'next/link';
+import { login } from '@/lib/auth';
 
 export default function Page() {
+  const [email, setEmail] = React.useState('');
+  const [password, setPassword] = React.useState('');
+
   return (
     <div
       id="body_login"
@@ -9,7 +14,10 @@ export default function Page() {
     >
       <div className="tablet:flex-row mt-10 flex w-full flex-col items-center justify-between gap-12 px-4">
         <section className="w-full max-w-sm lg:max-w-xl">
-          <form className="flex flex-col gap-4">
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={(e) => e.preventDefault()}
+          >
             <fieldset className="flex flex-col gap-4">
               <legend className="text-3xl font-bold">Log In</legend>
 
@@ -21,6 +29,7 @@ export default function Page() {
                 id="email"
                 name="email"
                 className="focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none"
+                onChange={(e) => setEmail(e.target.value)}
               />
 
               <label htmlFor="contrasena" className="mt-2 text-sm font-medium">
@@ -31,6 +40,7 @@ export default function Page() {
                 id="contrasena"
                 name="contrasena"
                 className="focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none"
+                onChange={(e) => setPassword(e.target.value)}
               />
             </fieldset>
 
@@ -38,6 +48,11 @@ export default function Page() {
               type="submit"
               value="Login"
               className="bg-secondary-400 mt-4 h-10 w-full rounded-md font-medium text-black transition-all duration-200 hover:bg-yellow-300"
+              onClick={async (e) => {
+                e.preventDefault();
+                const resultado = await login(email, password);
+                console.log(resultado);
+              }}
             />
 
             <div className="mt-4 text-center text-sm">
