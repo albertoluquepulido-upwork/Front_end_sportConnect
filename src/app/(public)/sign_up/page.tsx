@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import useUserStore from '../../stores/useUserStore';
+import { useRouter } from 'next/navigation';
 
 export default function Page() {
   const [contrasena, setContrasena] = useState('');
@@ -11,6 +13,10 @@ export default function Page() {
   const [errorEmail, setErrorEmail] = useState(false);
   const [errorContrasena, setErrorContrasena] = useState(false);
   const [respuesta, setRespuesta] = useState(null);
+  const router = useRouter();
+
+  const setUserEmail = useUserStore((state) => state.setEmail);
+  const setUserContrasena = useUserStore((state) => state.setContrasena);
 
   const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const regexContra =
@@ -22,7 +28,6 @@ export default function Page() {
 
     const formData = new FormData(e.target);
     const data = Object.fromEntries(formData.entries());
-
     let valido = true;
 
     // Validar email
@@ -48,37 +53,19 @@ export default function Page() {
       setErrorContrasena(false);
     }
 
-    if (!valido) return;
+    if (!valido) {
+      console.log("invalido");
 
-    // Si todo está bien, registrar usuario
-    await registerUser(data.email as string, data.contrasena as string);
-  };
+      return
+    } else{
+      setUserEmail(data.email);
+      setUserContrasena(data.contrasena);
+      router.push('/sign_up_nombre');
 
-  const registerUser = async (email: string, password: string) => {
-    const body = {
-      nombre: 'alberto',
-      apellidos: 'luque',
-      email: email,
-      password: password,
-      nombre_usuario: 'albluq22',
-    };
-
-    try {
-      const res = await fetch(`${url}/api/register`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
-      });
-
-      const data = await res.json();
-      setRespuesta(data);
-      console.log('Respuesta:', data);
-    } catch (err) {
-      console.error('Error en la petición:', err);
     }
   };
+
+
 
   return (
     <div
@@ -159,7 +146,7 @@ export default function Page() {
                 href="/login"
                 className="text-secondary-400 hover:underline"
               >
-                Log in
+                Next
               </Link>
             </div>
           </form>

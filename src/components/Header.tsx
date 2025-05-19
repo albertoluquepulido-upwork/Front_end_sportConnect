@@ -14,14 +14,15 @@ const Header = () => {
         </Link>
         <div>
           <Link href="/login" className="tablet:inline-block hidden">
-            <button className="h-10 w-20 hover:cursor-pointer">
-              <p>Log In</p>
-            </button>
+            <span className="h-10 w-20 flex items-center justify-center hover:cursor-pointer">
+              Log In
+            </span>
           </Link>
-          <Link href="/sign_up">
-            <button className="bg-secondary-500 h-10 w-20 rounded-md hover:cursor-pointer">
-              <p>Sign up</p>
-            </button>
+
+          <Link href="/login" className="tablet:inline-block hidden">
+            <span className="h-10 w-20 bg-secondary-500 flex items-center justify-center hover:cursor-pointer rounded-r">
+              Sign up
+            </span>
           </Link>
         </div>
       </div>

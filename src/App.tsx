@@ -2,9 +2,9 @@ import React from 'react';
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import Page from './app/page';
+import Page from './app/(public)/page';
 import Page_prueba from './app/prueba/page';
-import Login from './app/login/page';
+import Login from '@/app/(public)/login/page';
 import AboutPage from './pages/AboutPage';
 
 const App: React.FC = () => {
