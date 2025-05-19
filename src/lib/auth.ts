@@ -35,3 +35,27 @@ export const login = async (email: string, password: string) => {
     throw error;
   }
 };
+
+export const registerUser = async (
+  email: string,
+  password: string,
+  nombre: string,
+  apellidos: string,
+  nombre_usuario: string
+) => {
+  const body = {
+    nombre: nombre,
+    apellidos: apellidos,
+    nombre_usuario: nombre_usuario,
+    email: email,
+    password: password,
+  };
+
+  try {
+    const response = await api.post('/api/register', body);
+
+    console.log('Respuesta:', response.data);
+  } catch (err) {
+    console.error('Error en la petición:', err);
+  }
+};

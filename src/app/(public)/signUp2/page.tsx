@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import useUserStore from '@/stores/useUserStore';
+import { registerUser } from '@/lib/auth';
 
 export default function Page() {
   const [userName, setUserName] = useState('');
@@ -19,16 +20,19 @@ export default function Page() {
   const handleSubmit = async (e: any) => {
     e.preventDefault();
 
-    const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData.entries());
-
     const valido = true;
 
     // Verificar email
-    if (data.name || data.surname || data.username) {
+    if (name || surname || userName) {
       if (email || contrasena) {
         console.log('Se han pasado todos los campos');
-        await registerUser(data.email as string, data.contrasena as string);
+        await registerUser(
+          email as string,
+          contrasena,
+          name,
+          surname,
+          userName
+        );
       } else {
         console.log('The email or password is empty');
       }
@@ -38,32 +42,6 @@ export default function Page() {
     if (!valido) return;
 
     // Si todo está bien, registrar usuario
-  };
-
-  const registerUser = async (email: string, password: string) => {
-    const body = {
-      nombre: name,
-      apellidos: surname,
-      nombre_usuario: userName,
-      email: email,
-      password: password,
-    };
-
-    try {
-      const res = await fetch(`http://localhost:80/api/register`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
-      });
-
-      const data = await res.json();
-
-      console.log('Respuesta:', data);
-    } catch (err) {
-      console.error('Error en la petición:', err);
-    }
   };
 
   return (
