@@ -2,70 +2,69 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import useUserStore from '../../stores/useUserStore';
-import { useRouter } from 'next/navigation';
+import useUserStore from '@/stores/useUserStore';
 
 export default function Page() {
-  const [contrasena, setContrasena] = useState('');
-  const [confirContrasena, setConfirContrasena] = useState('');
-  const [email, setEmail] = useState('');
+  const [userName, setUserName] = useState('');
+  const [name, setName] = useState('');
+  const [surname, setSurname] = useState('');
+
   const [error, setError] = useState(false);
   const [errorEmail, setErrorEmail] = useState(false);
   const [errorContrasena, setErrorContrasena] = useState(false);
-  const [respuesta, setRespuesta] = useState(null);
-  const router = useRouter();
 
-  const setUserEmail = useUserStore((state) => state.setEmail);
-  const setUserContrasena = useUserStore((state) => state.setContrasena);
-
-  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const regexContra =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#_\-])[A-Za-z\d@$!%*?&#_\-]{8,}$/;
-  const url = process.env.NEXT_PUBLIC_API_URL; // asegurate de usar NEXT_PUBLIC_ si es del lado cliente
+  const email = useUserStore((state) => state.email);
+  const contrasena = useUserStore((state) => state.contrasena);
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
 
     const formData = new FormData(e.target);
     const data = Object.fromEntries(formData.entries());
-    let valido = true;
 
-    // Validar email
-    if (!regexEmail.test(data.email as string)) {
-      setErrorEmail(true);
-      valido = false;
+    const valido = true;
+
+    // Verificar email
+    if (data.name || data.surname || data.username) {
+      if (email || contrasena) {
+        console.log('Se han pasado todos los campos');
+        await registerUser(data.email as string, data.contrasena as string);
+      } else {
+        console.log('The email or password is empty');
+      }
     } else {
-      setErrorEmail(false);
+      console.log('The are empty fields');
     }
+    if (!valido) return;
 
-    // Validar contraseñas
-    if (data.contrasena !== data.confirContrasena) {
-      setError(true);
-      valido = false;
-    } else {
-      setError(false);
-    }
-
-    if (!regexContra.test(data.contrasena as string)) {
-      setErrorContrasena(true);
-      valido = false;
-    } else {
-      setErrorContrasena(false);
-    }
-
-    if (!valido) {
-      console.log("invalido");
-
-      return
-    } else{
-      setUserEmail(data.email);
-      setUserContrasena(data.contrasena);
-      router.push('/sign_up_nombre');
-
-    }
+    // Si todo está bien, registrar usuario
   };
 
+  const registerUser = async (email: string, password: string) => {
+    const body = {
+      nombre: name,
+      apellidos: surname,
+      nombre_usuario: userName,
+      email: email,
+      password: password,
+    };
 
+    try {
+      const res = await fetch(`http://localhost:80/api/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body),
+      });
+
+      const data = await res.json();
+
+      console.log('Respuesta:', data);
+    } catch (err) {
+      console.error('Error en la petición:', err);
+    }
+  };
 
   return (
     <div
@@ -78,55 +77,38 @@ export default function Page() {
             <fieldset className="flex flex-col gap-4">
               <legend className="text-3xl font-bold">Register</legend>
 
-              <label htmlFor="email" className="text-sm font-medium">
-                Email
+              <label htmlFor="name" className="text-sm font-medium">
+                Name
               </label>
               <input
                 type="text"
-                id="email"
-                name="email"
-                onChange={(e) => setEmail(e.target.value)}
+                id="name"
+                name="name"
+                onChange={(e) => setName(e.target.value)}
                 className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${errorEmail ? 'border-2 border-red-500' : 'border-gray-300'}`}
               />
-              {errorEmail && (
-                <div className="text-sm text-red-500">Correo inválido</div>
-              )}
 
-              <label htmlFor="contrasena" className="mt-2 text-sm font-medium">
-                Password
+              <label htmlFor="surname" className="mt-2 text-sm font-medium">
+                Surname
               </label>
               <input
-                type="password"
-                id="contrasena"
-                name="contrasena"
-                onChange={(e) => setContrasena(e.target.value)}
+                type="text"
+                id="surname"
+                name="surname"
+                onChange={(e) => setSurname(e.target.value)}
                 className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${error || errorContrasena ? 'border-2 border-red-500' : 'border-gray-300'}`}
               />
-              {errorContrasena && (
-                <div className="text-sm text-red-500">
-                  La contraseña debe tener al menos 8 caracteres, una mayúscula,
-                  una minúscula, un número y un símbolo.
-                </div>
-              )}
 
-              <label
-                htmlFor="confirContrasena"
-                className="mt-2 text-sm font-medium"
-              >
-                Confirm password
+              <label htmlFor="username" className="mt-2 text-sm font-medium">
+                Username
               </label>
               <input
-                type="password"
-                id="confirContrasena"
-                name="confirContrasena"
-                onChange={(e) => setConfirContrasena(e.target.value)}
+                type="text"
+                id="username"
+                name="username"
+                onChange={(e) => setUserName(e.target.value)}
                 className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${error ? 'border-2 border-red-500' : 'border-gray-300'}`}
               />
-              {error && (
-                <div className="text-sm text-red-500">
-                  Las contraseñas no coinciden.
-                </div>
-              )}
             </fieldset>
 
             <input
@@ -146,7 +128,7 @@ export default function Page() {
                 href="/login"
                 className="text-secondary-400 hover:underline"
               >
-                Next
+                Log in
               </Link>
             </div>
           </form>
