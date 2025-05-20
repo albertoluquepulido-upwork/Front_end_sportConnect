@@ -8,61 +8,55 @@ import React from "react";
 export default function Aside() {
     const pathname = usePathname();
 
-    const linkClasses = (path: string) =>
-        `flex items-center gap-2 px-4 py-2 rounded-md hover:bg-secondary-400 transition ${
-            pathname === path ? 'bg-secondary-500 text-white font-bold' : 'text-black'
-        }`;
+
 
     return (
-        <aside className="w-20 lg:w-60 bg-secondary-300 min-h-screen p-4 flex flex-col gap-4">
-            <Link href="/" className={linkClasses('/home')}>
+        <aside className="w-20 tablet:w-30 laptop:w-60 bg-secondary-300 min-h-screen p-4 flex flex-col gap-4">
+            <Link href="/">
                 <img
                     src="/icons/logos/sin_fondo.svg"
                     alt="Logo"
-                    className="h-auto w-20 lg:w-23 xl:w-40"
+                    className="h-auto w-5 tablet:w-10 laptop:w-8"
                 />
-                <span className="hidden lg:inline">Inicio</span>
             </Link>
 
-            <nav className="flex flex-col gap-2">
-                <Link href="/home" className={linkClasses('/home')}>
+            <nav className="flex flex-col ">
+                <Link href="/home" className="flex flex-row gap-4 items-center hover:bg-secondary-100 rounded-lg p-2">
                     <img
-                        src="/icons/logos/profile.svg"
+                        src="/icons/logos/home.svg"
                         alt="Logo"
-                        className="h-auto w-30 tablet:w-43 laptop:w-40"
+                        className="h-auto w-5 tablet:w-10 laptop:w-8"
                     />
-                    <span className="hidden lg:inline">Inicio</span>
+                    <span className="font-inter text-primary-700 hidden laptop:inline">Home</span>
                 </Link>
 
-                <Link href="/home/perfil" className={linkClasses('/home/perfil')}>
+                <Link href="/home/perfil" className="flex flex-row gap-4 items-center hover:bg-secondary-100 rounded-lg p-2">
                     <img
                         src="/icons/logos/dumbbell.svg"
                         alt="Logo"
-                        className="h-auto w-30 tablet:w-43 laptop:w-40"
+                        className="h-auto w-5 tablet:w-10 laptop:w-8"
                     />
-                    <span className="hidden lg:inline">Perfil</span>
+                    <span className="font-inter text-primary-700 hidden laptop:inline">Workouts</span>
                 </Link>
 
-                <Link href="/home/ajustes" className={linkClasses('/home/ajustes')}>
+                <Link href="/home/ajustes" className="flex flex-row gap-4 items-center hover:bg-secondary-100 rounded-lg p-2">
                     <img
                         src="/icons/logos/profile.svg"
                         alt="Logo"
-                        className="h-auto w-30 tablet:w-43 laptop:w-40"
+                        className="h-auto w-5 tablet:w-10 laptop:w-8"
                     />
-                    <span className="hidden lg:inline">Ajustes</span>
+                    <span className="font-inter text-primary-700 hidden laptop:inline">Profile</span>
                 </Link>
-            </nav>
 
-            <div className="mt-auto">
-                <button className="w-full flex items-center gap-2 px-4 py-2 rounded-md hover:bg-red-400 transition text-black">
+                <Link href="/home/ajustes" className="flex flex-row gap-4 items-center hover:bg-secondary-100 rounded-lg p-2">
                     <img
                         src="/icons/logos/configuration.svg"
                         alt="Logo"
-                        className="h-auto w-20 lg:w-23 xl:w-40"
+                        className="h-auto w-5 tablet:w-10 laptop:w-8"
                     />
-                    <span className="hidden lg:inline">Cerrar sesión</span>
-                </button>
-            </div>
+                    <span className="font-inter text-primary-700 hidden laptop:inline">Settings</span>
+                </Link>
+            </nav>
         </aside>
     );
 }
