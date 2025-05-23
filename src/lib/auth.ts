@@ -1,12 +1,4 @@
-import axios from 'axios';
-
-export const api = axios.create({
-  baseURL: 'http://localhost:80',
-  withCredentials: true,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+import { api } from '@/lib/utils';
 
 /**
  * Login function to authenticate a user
@@ -17,6 +9,7 @@ export const api = axios.create({
  */
 export const login = async (email: string, password: string) => {
   try {
+    console.log('API URL:', process.env.NEXT_PUBLIC_API_BASE_URL);
     // Obtener cookie CSRF
     // await api.get('/sanctum/csrf-cookie');
 
@@ -29,7 +22,9 @@ export const login = async (email: string, password: string) => {
       throw new Error('Login failed');
     }
 
-    return response.data.user;
+    localStorage.setItem('idUsuario', response.data.user.id);
+
+    return response;
   } catch (error) {
     console.error('Error logging in:', error);
     throw error;

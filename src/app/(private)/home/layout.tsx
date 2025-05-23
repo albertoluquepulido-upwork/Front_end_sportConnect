@@ -1,13 +1,19 @@
 import Aside from '../../../components/Aside';
 import '../../globals.css';
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-    return (
-        <html lang="es">
-        <body className="flex">
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="es">
+      <body className="flex">
         <Aside />
-        <main className="flex-grow p-4">{children}</main>
-        </body>
-        </html>
-    );
+        <main className="tablet:ml-20 laptop:ml-60 ml-15 flex-grow px-4 py-6 lg:py-10">
+          {children}
+        </main>
+      </body>
+    </html>
+  );
 }

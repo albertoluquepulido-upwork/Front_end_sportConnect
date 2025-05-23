@@ -1,0 +1,260 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useEffect, useState, useRef, useCallback } from 'react';
+import {
+  getFilteredExercises,
+  getCategories,
+  getMuscles,
+  getEquipment,
+  getForce,
+} from '@/lib/WorkoutRequests';
+import Exercise from '@/components/Exercise';
+import useWorkoutStore from '@/stores/useWorkoutStore';
+
+export default function SelectExercise() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
+  const [ejercicios, setEjercicios] = useState<any[]>([]);
+  const [elementosVisibles, setElementosVisibles] = useState(25);
+  const [hayMas, setHayMas] = useState(true);
+
+  // Estados para los filtros
+  const [categories, setCategories] = useState<string[]>([]);
+  const [muscles, setMuscles] = useState<string[]>([]);
+  const [equipment, setEquipment] = useState<string[]>([]);
+  const [forceTypes, setForceTypes] = useState<string[]>([]);
+
+  // Filtros seleccionados
+  const [selectedFilters, setSelectedFilters] = useState({
+    category: '',
+    muscle: '',
+    equipment: '',
+    force: '',
+  });
+
+  const ejerciciosWorkout = useWorkoutStore((state) => state.ejercicios);
+  const setEjerciciosWorkout = useWorkoutStore((state) => state.setEjercicios);
+
+  // Referencia para el observador de intersección
+  const ultimoElementoRef = useRef<IntersectionObserver | null>(null);
+  const observadorRef = useCallback(
+    (nodo: HTMLElement | null) => {
+      if (loading) return;
+
+      if (ultimoElementoRef.current) {
+        ultimoElementoRef.current.disconnect();
+      }
+
+      ultimoElementoRef.current = new IntersectionObserver((entradas) => {
+        if (entradas[0].isIntersecting && hayMas) {
+          setElementosVisibles((prevElementos) => {
+            const nuevaCantidad = prevElementos + 25;
+            setHayMas(nuevaCantidad < ejercicios.length);
+            return nuevaCantidad;
+          });
+        }
+      });
+
+      if (nodo) {
+        ultimoElementoRef.current.observe(nodo);
+      }
+    },
+    [loading, hayMas]
+  );
+
+  const capitalizeFirstLetter = (string: string) => {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  };
+
+  useEffect(() => {
+    const cargarDatos = async () => {
+      try {
+        const [categoriesData, musclesData, equipmentData, forceData] =
+          await Promise.all([
+            getCategories(),
+            getMuscles(),
+            getEquipment(),
+            getForce(),
+          ]);
+
+        const categoriesDataFormateado = categoriesData.filter(
+          (category: any) => {
+            if (category !== '' && category !== null) {
+              return category;
+            }
+          }
+        );
+
+        const musclesDataFormateado = musclesData.filter((muscle: any) => {
+          if (muscle !== '' && muscle !== null) {
+            return muscle;
+          }
+        });
+
+        const equipmentDataFormateado = equipmentData.filter(
+          (equipment: any) => {
+            if (equipment !== '' && equipment !== null) {
+              return equipment;
+            }
+          }
+        );
+
+        const forceDataFormateado = forceData.filter((force: any) => {
+          if (force !== '' && force !== null) {
+            return force;
+          }
+        });
+
+        setCategories(categoriesDataFormateado);
+        setMuscles(musclesDataFormateado);
+        setEquipment(equipmentDataFormateado);
+        setForceTypes(forceDataFormateado);
+
+        const ejerciciosData = await getFilteredExercises(selectedFilters);
+        setEjercicios(ejerciciosData.data.data);
+        setHayMas(ejerciciosData.data.data.length > 25);
+      } catch (error) {
+        console.error('Error al cargar datos:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    cargarDatos();
+  }, [selectedFilters]);
+
+  const handleFilterChange = (filterType: string, value: string) => {
+    setSelectedFilters((prev) => ({
+      ...prev,
+      [filterType]: value,
+    }));
+    setElementosVisibles(25);
+  };
+
+  if (loading) {
+    return <div>Cargando...</div>;
+  }
+
+  return (
+    <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
+      <div className="tablet:mx-20 laptop:mx-60 flex flex-col items-center gap-15 xl:gap-20">
+        <section className="flex w-full flex-row items-center justify-between gap-5">
+          <div className="flex flex-row items-center gap-4">
+            <img
+              src="/icons/back-arrow.svg"
+              alt="flecha-atras"
+              className="h-8 w-8 hover:cursor-pointer xl:h-10 xl:w-10"
+              onClick={() => router.back()}
+            />
+            <h1 className="font-inter text-[15pt] font-bold xl:text-[21pt]">
+              Select Exercises
+            </h1>
+          </div>
+        </section>
+
+        {/* Filtros */}
+        <section className="grid w-full grid-cols-2 gap-4 md:grid-cols-4">
+          <select
+            className="rounded-md border p-2"
+            value={selectedFilters.category}
+            onChange={(e) => handleFilterChange('category', e.target.value)}
+          >
+            <option value="">All the categories</option>
+            {categories.map((category) => (
+              <option key={category} value={category}>
+                {capitalizeFirstLetter(category)}
+              </option>
+            ))}
+          </select>
+
+          <select
+            className="rounded-md border p-2"
+            value={selectedFilters.muscle}
+            onChange={(e) => handleFilterChange('muscle', e.target.value)}
+          >
+            <option value="">All the muscles</option>
+            {muscles.map((muscle) => (
+              <option key={muscle} value={muscle}>
+                {capitalizeFirstLetter(muscle[0])}
+              </option>
+            ))}
+          </select>
+
+          <select
+            className="rounded-md border p-2"
+            value={selectedFilters.equipment}
+            onChange={(e) => handleFilterChange('equipment', e.target.value)}
+          >
+            <option value="">All the equipment</option>
+            {equipment.map((item) => (
+              <option key={item} value={item}>
+                {capitalizeFirstLetter(item)}
+              </option>
+            ))}
+          </select>
+
+          <select
+            className="rounded-md border p-2"
+            value={selectedFilters.force}
+            onChange={(e) => handleFilterChange('force', e.target.value)}
+          >
+            <option value="">All the force types</option>
+            {forceTypes.map((force) => (
+              <option key={force} value={force}>
+                {force !== null ? capitalizeFirstLetter(force) : force}
+              </option>
+            ))}
+          </select>
+        </section>
+
+        {/* Lista de ejercicios */}
+        <section className="fondo-entrenamientos items-start gap-4">
+          <h3 className="text-[14pt] font-bold xl:text-[17pt]">Exercises</h3>
+          {ejercicios.length === 0 ? (
+            <p className="text-gray-500">
+              There are no exercises available with the selected filters.
+            </p>
+          ) : (
+            ejercicios.slice(0, elementosVisibles).map((ejercicio, index) => (
+              <div
+                key={index}
+                ref={index === elementosVisibles - 1 ? observadorRef : null}
+                className="w-full"
+                onClick={() => {
+                  const ejercicioFormateado = {
+                    name: ejercicio.name,
+                    series: [
+                      {
+                        peso: 0,
+                        repeticiones: 0,
+                        acabado: false,
+                      },
+                    ],
+                    image: ejercicio.images[0],
+                  };
+                  if (ejerciciosWorkout.length === 0) {
+                    setEjerciciosWorkout([ejercicioFormateado]);
+                  } else {
+                    //@ts-ignore
+                    setEjerciciosWorkout(ejercicioFormateado);
+                  }
+
+                  router.push('/workouts/create-new-workout');
+                }}
+              >
+                <Exercise
+                  instructions={ejercicio.instructions}
+                  name={ejercicio.name}
+                  primaryMuscle={ejercicio.primaryMuscles}
+                  images={ejercicio.images}
+                />
+              </div>
+            ))
+          )}
+          {loading && <div>Loading more exercises...</div>}
+        </section>
+      </div>
+    </div>
+  );
+}

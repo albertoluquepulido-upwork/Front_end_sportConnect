@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { login } from '@/lib/auth';
+import { redirect } from 'next/navigation';
 
 export default function Page() {
   const [email, setEmail] = React.useState('');
@@ -51,7 +52,10 @@ export default function Page() {
               onClick={async (e) => {
                 e.preventDefault();
                 const resultado = await login(email, password);
-                console.log(resultado);
+
+                if (resultado.status === 200) {
+                  redirect('/home');
+                }
               }}
             />
 

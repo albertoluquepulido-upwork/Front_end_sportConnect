@@ -14,6 +14,29 @@
   font-style: normal;
 }
 
+@layer components {
+  .elementos-aside{
+    @apply hover:bg-secondary-100 hover:px-2 flex w-full flex-row items-center transition-all duration-200 ease-linear justify-center laptop:justify-normal gap-4 rounded-lg py-2;
+  }
+
+  .fondo-entrenamientos{
+    @apply flex w-full flex-col items-center gap-3 rounded-xl border-[0.00001vh] border-gray-300 bg-white p-5 xl:gap-5
+  }
+
+  .input-tarjeta-entrenamiento{
+    @apply h-5 w-10 rounded-md border-[0.1] border-gray-300 text-center xl:h-12 xl:w-25 xl:text-[12pt]
+  }
+}
+
+@layer pages{
+  .input-crear-entrenamiento{
+    @apply h-10 w-full rounded-sm border-[0.00001vh] border-gray-300 bg-white p-4 text-[8pt] xl:h-full xl:text-[12pt]
+  }
+
+  .label-crear-entrenamiento{
+    @apply text-[10pt] font-bold xl:text-[15pt]
+  }
+}
 
 
 @theme {

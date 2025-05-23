@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import useUserStore from '@/stores/useUserStore';
 import { registerUser } from '@/lib/auth';
+import { useRouter } from 'next/navigation';
 
 export default function Page() {
   const [userName, setUserName] = useState('');
@@ -13,6 +14,8 @@ export default function Page() {
   const [error, setError] = useState(false);
   const [errorEmail, setErrorEmail] = useState(false);
   const [errorContrasena, setErrorContrasena] = useState(false);
+
+  const router = useRouter();
 
   const email = useUserStore((state) => state.email);
   const contrasena = useUserStore((state) => state.contrasena);
@@ -33,6 +36,8 @@ export default function Page() {
           surname,
           userName
         );
+
+        router.push('/login');
       } else {
         console.log('The email or password is empty');
       }
