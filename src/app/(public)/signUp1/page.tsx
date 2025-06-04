@@ -66,8 +66,19 @@ export default function Page() {
       id="body_login"
       className="tablet:mx-20 laptop:mx-60 mx-4 flex min-h-screen flex-row items-center justify-around p-4 lg:mt-[-100px]"
     >
-      <div className="tablet:flex-row mt-10 flex w-full flex-col items-center justify-between gap-12 px-4">
+      <div className="tablet:flex-row flex w-full flex-col items-center justify-between gap-12 px-4">
         <section className="w-full max-w-sm lg:max-w-xl">
+          <div className="mb-5">
+            <h2 className="sr-only">Steps</h2>
+
+            <div>
+              <p className="text-xs font-medium text-gray-500">1/2 - Step</p>
+
+              <div className="mt-4 overflow-hidden rounded-full bg-gray-200">
+                <div className="bg-primary-400 h-2 w-1/2 rounded-full"></div>
+              </div>
+            </div>
+          </div>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <fieldset className="flex flex-col gap-4">
               <legend className="text-3xl font-bold">Register</legend>
@@ -118,7 +129,7 @@ export default function Page() {
               />
               {error && (
                 <div className="text-sm text-red-500">
-                  Las contraseñas no coinciden.
+                  The passwords doesn't match.
                 </div>
               )}
             </fieldset>
@@ -126,7 +137,7 @@ export default function Page() {
             <input
               type="submit"
               value="Next Step"
-              className="bg-secondary-400 mt-4 h-10 w-full rounded-md font-medium text-black transition-all duration-200 hover:bg-yellow-300"
+              className="btn btn-neutral btn-dash"
             />
 
             <div className="mt-4 text-center text-sm">
@@ -150,7 +161,7 @@ export default function Page() {
           <img
             src="/images/SignUp/signUp_1.webp"
             alt="persona entrenando"
-            className="h-[259px] w-[435px] rounded-xl object-cover object-center shadow-md lg:h-[400px] lg:w-[800px] 2xl:h-[500px] 2xl:w-[750px]"
+            className="h-[259px] w-[435px] rounded-xl object-cover object-center shadow-md lg:h-[800px] lg:w-[800px] 2xl:h-[500px] 2xl:w-[750px]"
           />
         </section>
       </div>

@@ -1,7 +1,7 @@
 // app/layout.tsx
 import '../globals.css';
-import Header from '../../components/Header';
-import Footer from '../../components/Footer';
+import Header from '../../components/layout/Header';
+import Footer from '../../components/layout/Footer';
 
 export const metadata = {
   title: 'Tu sitio',
@@ -17,7 +17,7 @@ export default function RootLayout({
     <html lang="es">
       <body className="flex min-h-screen flex-col">
         <Header />
-        <main className="flex-grow">{children}</main>
+        <main className="relative z-10 flex-grow">{children}</main>
         <Footer />
       </body>
     </html>

@@ -52,10 +52,21 @@ export default function Page() {
   return (
     <div
       id="body_login"
-      className="tablet:mx-20 laptop:mx-60 mx-4 flex min-h-screen flex-row items-center justify-around p-4 lg:mt-[-100px]"
+      className="tablet:mx-20 laptop:mx-60 laptop:mb-62 tablet:mb-62 mx-4 mb-90 flex min-h-screen flex-row items-center justify-around rounded-b-xl bg-white p-4 lg:mt-[-100px]"
     >
       <div className="tablet:flex-row mt-10 flex w-full flex-col items-center justify-between gap-12 px-4">
         <section className="w-full max-w-sm lg:max-w-xl">
+          <section className="mb-4 w-full">
+            <h2 className="sr-only">Steps</h2>
+
+            <div>
+              <p className="text-xs font-medium text-gray-500">2/2 - Step</p>
+
+              <div className="mt-4 overflow-hidden rounded-full bg-gray-200">
+                <div className="bg-primary-400 h-2 w-2/2 rounded-full"></div>
+              </div>
+            </div>
+          </section>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <fieldset className="flex flex-col gap-4">
               <legend className="text-3xl font-bold">Register</legend>

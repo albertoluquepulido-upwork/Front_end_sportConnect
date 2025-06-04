@@ -2,7 +2,6 @@ import { api } from '@/lib/utils';
 
 export const posts = async (nposts: number) => {
   try {
-    console.log('API URL:', process.env.NEXT_PUBLIC_API_BASE_URL);
     // Obtener cookie CSRF
     // await api.get('/sanctum/csrf-cookie');
     const response = await api.get(`/api/posts/latest/${nposts}`);
@@ -27,5 +26,20 @@ export const createNewPost = async (data: any) => {
   } catch (e) {
     console.error('Error creating post:', e);
     throw e;
+  }
+};
+
+export const getPostById = async (id: number) => {
+  try {
+    const response = await api.get(`/api/posts/${id}`);
+
+    if (response.status !== 200) {
+      throw new Error('Post not found');
+    }
+
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching post by ID:', error);
+    throw error;
   }
 };

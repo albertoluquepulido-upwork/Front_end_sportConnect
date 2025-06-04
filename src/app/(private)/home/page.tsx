@@ -1,11 +1,14 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import CrearPost from '@/components/CrearPost';
-import Post from '@/components/Post';
+import CrearPost from '@/components/posts/CrearPost';
+import Post from '@/components/posts/Post';
 import { Post as PostType } from '@/types/Post';
 import { api } from '@/lib/utils';
 import { createNewPost } from '@/lib/posts';
+import { useRouter } from 'next/navigation';
+
+import PostSkeletonList from '@/components/posts/PostSkeletonList';
 
 export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -14,15 +17,17 @@ export default function Home() {
   const [imagen, setImagen] = useState('');
   const [posts, setPosts] = useState<PostType[]>([]);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     const fetchPosts = async () => {
       try {
         const res = await api.get('/api/posts/latest/5');
-        console.log(res.data);
         setPosts(res.data.data);
-      } catch (error) {
-        console.error('Error al cargar el JSON:', error);
+      } catch (error: any) {
+        if (error.status === 403) {
+          router.replace('/login?error=Please verify your email address');
+        }
       } finally {
         setLoading(false);
       }
@@ -65,21 +70,13 @@ export default function Home() {
     }
   };
 
-  if (loading) return <p className="mt-10 text-center">Cargando posts...</p>;
-
   return (
-    <div
-      id="main_landing"
-      className="flex h-full min-h-screen w-full flex-col items-center"
-    >
-      <div className="tablet:mx-20 laptop:mx-60 mx-4 w-full max-w-4xl">
+    <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
+      <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-15 xl:gap-10">
         <div className="flex w-full flex-row items-center justify-between gap-4 pt-8">
           <p className="text-xl font-bold">Home</p>
-          <button
-            className="bg-primary-400 h-8 rounded-lg px-4 font-semibold text-white hover:cursor-pointer"
-            onClick={handleClick}
-          >
-            Crear Post
+          <button className="btn btn-neutral btn-dash" onClick={handleClick}>
+            Create a new Post
           </button>
         </div>
         <CrearPost isOpen={isModalOpen} onClose={handleClose}>
@@ -115,20 +112,21 @@ export default function Home() {
               onChange={(e) => setImagen(e.target.value)}
               className="focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-100 px-3 text-black shadow-sm focus:ring-2 focus:outline-none"
             />
-            <button
-              type="submit"
-              className="bg-primary-400 mt-2 rounded px-4 py-2 font-semibold text-white"
-            >
+            <button type="submit" className="btn btn-neutral btn-dash">
               Post
             </button>
           </form>
         </CrearPost>
 
-        <div className="mt-8 flex w-full flex-col items-center">
-          {posts.map((post, index) => (
-            <Post key={index} {...post} />
-          ))}
-        </div>
+        {loading ? (
+          <PostSkeletonList count={5} />
+        ) : (
+          <div className="mt-8 flex w-full flex-col items-center gap-4">
+            {posts.map((post, index) => (
+              <Post key={index} {...post} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

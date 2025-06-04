@@ -46,7 +46,7 @@ const Workout = ({ nombre, descripcion, ejercicios, created_at }: any) => {
       </div>
       <p className="text-[9pt] text-gray-500 xl:text-[12pt]">{descripcion}</p>
       <button
-        className="bg-primary-400 rounded-md py-2 text-xs text-white hover:cursor-pointer xl:text-[12pt]"
+        className="btn btn-neutral btn-dash py-2 text-xs hover:cursor-pointer xl:text-[12pt]"
         onClick={() => {
           setName(nombre);
           setDescription(descripcion);

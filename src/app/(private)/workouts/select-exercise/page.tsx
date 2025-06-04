@@ -9,7 +9,7 @@ import {
   getEquipment,
   getForce,
 } from '@/lib/WorkoutRequests';
-import Exercise from '@/components/Exercise';
+import Exercise from '@/components/workouts/Exercise';
 import useWorkoutStore from '@/stores/useWorkoutStore';
 
 export default function SelectExercise() {
@@ -138,7 +138,7 @@ export default function SelectExercise() {
 
   return (
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
-      <div className="tablet:mx-20 laptop:mx-60 flex flex-col items-center gap-15 xl:gap-20">
+      <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-15 xl:gap-10">
         <section className="flex w-full flex-row items-center justify-between gap-5">
           <div className="flex flex-row items-center gap-4">
             <img
@@ -224,6 +224,7 @@ export default function SelectExercise() {
                 onClick={() => {
                   const ejercicioFormateado = {
                     name: ejercicio.name,
+                    primaryMuscles: ejercicio.primaryMuscles,
                     series: [
                       {
                         peso: 0,

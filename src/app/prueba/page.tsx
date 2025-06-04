@@ -1,12 +1,11 @@
 // app/prueba/page.tsx
-import HeroSection from '../../components/HeroSection';
+import HeroSection from '../../components/ui/HeroSection';
 
 export default function PagePrueba() {
-    return (
-        <div>
-            <HeroSection />
-            <div className="h-[1000] w-full"></div>
-        </div>
-
-    );
+  return (
+    <div>
+      <HeroSection />
+      <div className="h-[1000] w-full"></div>
+    </div>
+  );
 }

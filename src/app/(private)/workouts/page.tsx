@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { getWorkoutsByUserId } from '@/lib/WorkoutRequests';
-import Workout from '@/components/Workout';
+import Workout from '@/components/workouts/Workout';
 import { useRouter } from 'next/navigation';
 
 export default function Home() {
@@ -13,7 +13,7 @@ export default function Home() {
   useEffect(() => {
     const fetchEntrenamientos = async () => {
       try {
-        const data = await getWorkoutsByUserId();
+        const data = await getWorkoutsByUserId(null);
         setEntrenamientos(data);
       } catch (error) {
         console.error('Error al cargar entrenamientos:', error);
@@ -26,18 +26,25 @@ export default function Home() {
   }, []);
 
   if (loading) {
-    return <div>Cargando...</div>;
+    return (
+      <div
+        id="main_landing"
+        className="flex h-full min-h-screen w-full flex-col items-center justify-center"
+      >
+        <span className="loading loading-spinner loading-xl"></span>
+      </div>
+    );
   }
 
   return (
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
-      <div className="tablet:mx-20 laptop:mx-60 mx-4 flex flex-col items-center gap-15 xl:gap-20">
+      <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-15 xl:gap-10">
         <section className="flex w-full flex-col items-start gap-5 rounded-xl border-[0.00001vh] border-gray-300 bg-white p-5 xl:gap-10">
           <h1 className="font-inter text-[15pt] font-bold xl:text-[21pt]">
             Workouts
           </h1>
           <button
-            className="bg-primary-400 w-full rounded-md py-2 text-xs text-white hover:cursor-pointer xl:text-[12pt]"
+            className="btn btn-neutral btn-dash w-full text-xs xl:text-[12pt]"
             onClick={() => {
               router.push('/workouts/create-new-workout');
             }}

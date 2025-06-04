@@ -1,0 +1,94 @@
+{
+  "data": [
+    {
+      "id": 68,
+      "titulo": "Preuab 5",
+      "texto": "10",
+      "imagen": null,
+      "id_usuario": 61,
+      "created_at": "2025-05-23T10:49:05.000000Z",
+      "updated_at": "2025-05-23T10:49:05.000000Z"
+    },
+    {
+      "id": 59,
+      "titulo": "Ea quos quae neque consectetur.",
+      "texto": "Sequi ratione et voluptatem maxime. Culpa est veritatis dolores eum delectus alias facere. Molestias aut possimus est sit. Ad tenetur cupiditate dolorem voluptate recusandae adipisci nihil. Quaerat est nesciunt occaecati rerum.",
+      "imagen": "https://via.placeholder.com/640x480.png/006666?text=voluptatem",
+      "id_usuario": 59,
+      "created_at": "2025-05-22T11:13:50.000000Z",
+      "updated_at": "2025-05-22T11:13:50.000000Z"
+    },
+    {
+      "id": 15,
+      "titulo": "Sapiente doloribus dolores ex voluptas.",
+      "texto": "Temporibus in magni et ea minima inventore. Vel ut facilis ipsum magni eligendi enim quasi. Fugit minima qui eveniet officiis velit. Nulla autem illo quisquam facilis nihil at ad.",
+      "imagen": "https://via.placeholder.com/640x480.png/004422?text=assumenda",
+      "id_usuario": 15,
+      "created_at": "2025-05-22T11:13:50.000000Z",
+      "updated_at": "2025-05-22T11:13:50.000000Z"
+    },
+    {
+      "id": 57,
+      "titulo": "Iusto dolores nihil modi dolor labore cupiditate ratione.",
+      "texto": "Id veniam soluta officia assumenda dolor quam. In velit perferendis quos itaque corporis ea tempora libero. Sed qui dolore ut ducimus minima quasi. Molestiae voluptates sequi aut iste facilis illo.",
+      "imagen": "https://via.placeholder.com/640x480.png/00ffdd?text=impedit",
+      "id_usuario": 57,
+      "created_at": "2025-05-22T11:13:50.000000Z",
+      "updated_at": "2025-05-22T11:13:50.000000Z"
+    },
+    {
+      "id": 3,
+      "titulo": "Ipsa architecto repellendus corrupti quis accusantium mollitia non.",
+      "texto": "Est id cum sint impedit harum sequi in. Quis corrupti qui quidem distinctio earum labore. Sunt quam ea alias architecto earum ab mollitia. Sed atque est dolor a consequatur reprehenderit. Est reprehenderit consequuntur tempora ullam quod aliquid.",
+      "imagen": "https://via.placeholder.com/640x480.png/007755?text=aut",
+      "id_usuario": 3,
+      "created_at": "2025-05-22T11:13:50.000000Z",
+      "updated_at": "2025-05-22T11:13:50.000000Z"
+    },
+    {
+      "id": 19,
+      "titulo": "Occaecati nihil autem vel harum.",
+      "texto": "Voluptatem voluptas ut enim et ducimus in. Sit dolores omnis iusto cum eaque atque error. Aliquam adipisci consequatur autem tenetur id ut alias.",
+      "imagen": "https://via.placeholder.com/640x480.png/005577?text=voluptatum",
+      "id_usuario": 19,
+      "created_at": "2025-05-22T11:13:50.000000Z",
+      "updated_at": "2025-05-22T11:13:50.000000Z"
+    },
+    {
+      "id": 4,
+      "titulo": "Amet perferendis occaecati eum eveniet ut cum.",
+      "texto": "Qui ratione autem architecto. Debitis quidem velit corrupti. Totam nihil magnam sequi nisi perferendis inventore aspernatur. Eos quis assumenda eum non hic iusto alias.",
+      "imagen": "https://via.placeholder.com/640x480.png/00cc11?text=veniam",
+      "id_usuario": 4,
+      "created_at": "2025-05-22T11:13:50.000000Z",
+      "updated_at": "2025-05-22T11:13:50.000000Z"
+    },
+    {
+      "id": 61,
+      "titulo": "Prueba 2",
+      "texto": "Hola SportConnect esta se mi prueba",
+      "imagen": null,
+      "id_usuario": 61,
+      "created_at": "2025-05-23T10:45:13.000000Z",
+      "updated_at": "2025-05-23T10:45:13.000000Z"
+    },
+    {
+      "id": 40,
+      "titulo": "Laudantium id vel est laudantium exercitationem sit quia.",
+      "texto": "Non ipsa debitis consectetur saepe voluptas. Voluptatem neque animi quo saepe. Et atque alias dolorem reiciendis architecto atque fuga quisquam. Dignissimos sit consequatur distinctio porro veniam aut est.",
+      "imagen": "https://via.placeholder.com/640x480.png/007744?text=voluptas",
+      "id_usuario": 40,
+      "created_at": "2025-05-22T11:13:50.000000Z",
+      "updated_at": "2025-05-22T11:13:50.000000Z"
+    },
+    {
+      "id": 20,
+      "titulo": "Dolores quia similique quo dignissimos eos aut.",
+      "texto": "Facere est voluptate repellat perferendis ut expedita. Ab alias autem quia dolor. Non beatae ea alias labore ea provident et fugiat.",
+      "imagen": "https://via.placeholder.com/640x480.png/0055dd?text=veritatis",
+      "id_usuario": 20,
+      "created_at": "2025-05-22T11:13:50.000000Z",
+      "updated_at": "2025-05-22T11:13:50.000000Z"
+    }
+  ]
+}

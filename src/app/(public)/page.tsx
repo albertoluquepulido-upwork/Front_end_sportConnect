@@ -1,10 +1,13 @@
 import React from 'react';
 
-import HeroSection from '../../components/HeroSection';
+import HeroSection from '../../components/ui/HeroSection';
 
 export default function Home() {
   return (
-    <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
+    <div
+      id="main_landing"
+      className="laptop:mb-62 tablet:mb-62 mb-90 flex h-full min-h-screen w-full flex-col rounded-b-xl bg-white"
+    >
       <HeroSection />
       <div
         id="conBorder"

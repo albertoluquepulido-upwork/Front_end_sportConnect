@@ -97,7 +97,6 @@ const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
                     updatedSeries[index].acabado =
                       !updatedSeries[index].acabado;
                     setSeries(updatedSeries);
-                    console.log(updatedSeries);
                   }}
                 />
               </td>
@@ -107,7 +106,7 @@ const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
       </table>
 
       <button
-        className="bg-primary-400 w-full rounded-md py-2 text-xs text-white hover:cursor-pointer xl:text-[12pt]"
+        className="btn btn-neutral btn-dash w-full py-2 text-xs hover:cursor-pointer xl:text-[12pt]"
         onClick={() => {
           setSeries([...series, { acabado: false, repeticiones: 0, peso: 0 }]);
         }}

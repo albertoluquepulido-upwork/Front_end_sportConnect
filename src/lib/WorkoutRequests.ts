@@ -1,10 +1,12 @@
 import { api } from '@/lib/utils';
 
-export const getWorkoutsByUserId = async () => {
+export const getWorkoutsByUserId = async (id: number | null | string) => {
   try {
-    const idUsuario = localStorage.getItem('idUsuario');
+    if (!id) {
+      id = localStorage.getItem('idUsuario');
+    }
 
-    const response = await api.get(`/api/entrenamientos/usuario/${idUsuario}`);
+    const response = await api.get(`/api/entrenamientos/usuario/${id}`);
 
     return response.data;
   } catch (error) {

@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import useWorkoutStore from '@/stores/useWorkoutStore';
-import WorkoutExercise from '@/components/WorkoutExercise';
+import WorkoutExercise from '@/components/workouts/WorkoutExercise';
 import { createNewWorkout } from '@/lib/WorkoutRequests';
 import { useSearchParams } from 'next/navigation';
 
@@ -28,7 +28,7 @@ export default function create_new_workout() {
   const clearEjercicios = useWorkoutStore((state) => state.clearEjercicios);
   return (
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
-      <div className="tablet:mx-20 laptop:mx-60 mx-4 flex flex-col items-center gap-15 xl:gap-20">
+      <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-15 xl:gap-10">
         <section className="flex w-full flex-row items-center justify-between gap-5">
           <div className="flex flex-row items-center gap-4">
             <img
@@ -45,7 +45,7 @@ export default function create_new_workout() {
             </h1>
           </div>
           <button
-            className="bg-primary-400 w-[50] rounded-md py-2 text-xs text-white hover:cursor-pointer xl:w-[70] xl:text-[12pt]"
+            className="btn btn-neutral btn-dash w-[50] hover:cursor-pointer xl:w-[70] xl:text-[12pt]"
             onClick={async () => {
               const data = {
                 nombre: name,
@@ -116,7 +116,7 @@ export default function create_new_workout() {
           ))
         )}
         <button
-          className="bg-primary-400 w-full rounded-md py-2 text-xs text-white hover:cursor-pointer xl:text-[12pt]"
+          className="btn btn-neutral btn-dash w-full text-xs xl:text-[12pt]"
           onClick={() => router.push('/workouts/select-exercise')}
         >
           Add new exercise
