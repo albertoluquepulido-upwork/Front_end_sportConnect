@@ -5,7 +5,7 @@ const Header = () => {
   return (
     <header className="laptop:h-[143] bg-secondary-300 text-primary-500 z-40 flex h-[72] w-full items-center justify-around p-4">
       <div className="tablet:mx-20 laptop:mx-60 mx-4 flex w-full flex-row items-center justify-between">
-        <Link href="/public">
+        <Link href="/">
           <img
             src="/icons/logos/sin_fondo.svg"
             alt="Logo"
