@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 export function middleware(request: NextRequest) {
   // Get the authentication token from cookies
   const token = request.cookies.get('laravel_token')?.value;
-  const sesionToken = request.cookies.get('laravel_session')?.value;
+  const sesionToken = request.cookies.get('sportconnect_session')?.value;
   // Check if the current path is a private route
   const isPrivateRoute =
     request.nextUrl.pathname.startsWith('/(private)') ||
