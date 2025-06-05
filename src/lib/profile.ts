@@ -1,6 +1,7 @@
 import { api } from '@/lib/utils';
+import { ParamValue } from 'next/dist/server/request/params';
 
-export async function getProfile(id: number | null) {
+export async function getProfile(id: ParamValue | number | null | string) {
   try {
     const response = await api.get(`/api/usuarios/${id}`);
 
@@ -10,7 +11,7 @@ export async function getProfile(id: number | null) {
   }
 }
 
-export async function getFollowers(id: number | null) {
+export async function getFollowers(id: ParamValue) {
   try {
     const followers = await api.get(`/api/seguidores/${id}`);
 
@@ -21,7 +22,7 @@ export async function getFollowers(id: number | null) {
   }
 }
 
-export async function getFollowed(id: number | null) {
+export async function getFollowed(id: ParamValue) {
   try {
     const followed = await api.get(`/api/seguidores/seguidos/${id}`);
 
@@ -32,7 +33,7 @@ export async function getFollowed(id: number | null) {
   }
 }
 
-export async function checkSeguido(id: number) {
+export async function checkSeguido(id: ParamValue) {
   try {
     const response = await api.get(`/api/seguidores/verificarSeguido/${id}`);
     return response.data.seguido;

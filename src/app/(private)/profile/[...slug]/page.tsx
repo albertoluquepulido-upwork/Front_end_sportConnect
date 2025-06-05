@@ -19,6 +19,8 @@ import { useParams } from 'next/navigation';
 import { ChartRadarGridCircle } from '@/components/charts/chart1';
 import { ChartPieDonutText } from '@/components/charts/chart2';
 import { ChartLineDots } from '@/components/charts/chart3';
+import { GetResponseUsuario, SetType } from '@/types/Types';
+import axios from 'axios';
 
 const muscleGroups = {
   arms: ['biceps', 'triceps', 'forearms'],
@@ -54,13 +56,13 @@ const months = {
 export default function Profile() {
   const [loading, setLoading] = useState(true);
 
-  const [usuario, setUsuario] = useState<any>({ data: [] });
+  const [usuario, setUsuario] = useState<GetResponseUsuario>();
   const [followers, setFollowers] = useState([]);
   const [followed, setFollowed] = useState([]);
   const [workouts, setWorkouts] = useState({ data: [] });
   const [seguido, setSeguido] = useState(false);
 
-  const searchParams = useParams<any>();
+  const searchParams = useParams();
 
   const router = useRouter();
   const [dataChart1, setDataChart1] = useState([
@@ -94,9 +96,8 @@ export default function Profile() {
     { month: 'December', count: 0 },
   ]);
 
-  const handleFollow = async (seguido: any, id: number) => {
+  const handleFollow = async (seguido: boolean, id: number) => {
     try {
-      console.log(seguido);
       if (!seguido) {
         await follow(id);
         return true;
@@ -118,11 +119,11 @@ export default function Profile() {
         setFollowed(await getFollowed(searchParams.slug));
         setWorkouts(await getWorkoutsByUserId(searchParams.slug));
         setSeguido(await checkSeguido(searchParams.slug));
-
-        //@ts-ignore
-      } catch (error: any) {
-        if (error.status === 403) {
-          router.replace('/login?error=Please verify your email address');
+      } catch (error) {
+        if (axios.isAxiosError(error)) {
+          if (error.status === 403) {
+            router.replace('/login?error=Please verify your email address');
+          }
         }
         console.log('Error while fetching user profile:', error);
       } finally {
@@ -131,7 +132,7 @@ export default function Profile() {
     };
 
     fetchUsuario();
-  }, [followers, seguido]);
+  }, [followers, searchParams.slug, router, seguido]);
 
   useEffect(() => {
     const groupedReps = {
@@ -170,14 +171,14 @@ export default function Profile() {
     workouts.data.forEach((entrenamiento: any) => {
       const date = new Date(entrenamiento.created_at);
 
-      //@ts-ignore
+      //@ts-expect-error
       worktOutsMonth[months[date.getMonth() + 1]] += 1;
 
       entrenamiento.ejercicios.forEach((ejercicio: any) => {
         let sumaSets = 0;
         let sumaPeso = 0;
 
-        ejercicio.series.forEach((set: any) => {
+        ejercicio.series.forEach((set: SetType) => {
           sumaSets += set.repeticiones;
           sumaPeso += set.peso * set.repeticiones;
         });
@@ -232,6 +233,7 @@ export default function Profile() {
     );
   }
 
+  // @ts-ignore
   return (
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
       <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-5 xl:gap-10">
@@ -248,21 +250,27 @@ export default function Profile() {
               </div>
             </section>
             <h1 className="text-lg font-bold xl:text-2xl">
-              {usuario.data.nombre_usuario}
+              {
+                //@ts-expect-error
+                usuario.data.nombre_usuario
+              }
             </h1>
-            {usuario.data.propietario === false ? (
-              <button
-                className="btn btn-neutral btn-dash justify-self-end"
-                onClick={() => {
-                  //@ts-ignore
-                  setSeguido(handleFollow(seguido, usuario.data.id));
-                }}
-              >
-                {seguido ? 'Unfollow' : 'Follow'}
-              </button>
-            ) : (
-              <></>
-            )}
+            {
+              //@ts-expect-error
+              usuario.data.propietario === false ? (
+                <button
+                  className="btn btn-neutral btn-dash justify-self-end"
+                  onClick={() => {
+                    //@ts-ignore
+                    setSeguido(handleFollow(seguido, usuario.data.id));
+                  }}
+                >
+                  {seguido ? 'Unfollow' : 'Follow'}
+                </button>
+              ) : (
+                <></>
+              )
+            }
           </section>
           <section className="flex w-full flex-row items-center justify-between gap-4">
             <section className="flex flex-col items-center justify-center gap-2">

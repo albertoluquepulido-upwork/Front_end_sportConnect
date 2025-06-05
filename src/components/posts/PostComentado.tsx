@@ -1,5 +1,5 @@
 import React from 'react';
-import { Post as PostType } from '../../types/Post';
+import { PostType } from '@/types/Types';
 
 const PostComentado: React.FC<PostType> = ({
   id,

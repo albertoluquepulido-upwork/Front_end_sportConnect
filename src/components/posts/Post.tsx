@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Heart, MessageCircle } from 'lucide-react';
-import { Post as PostType } from '../../types/Post';
+import { PostType } from '../../types/Types';
 import { useRouter } from 'next/navigation';
 import { getProfile } from '@/lib/profile';
 
@@ -26,7 +26,7 @@ const Post: React.FC<PostType> = ({
   const [usuario, setUsuario] = useState<any>({ data: {} });
 
   useEffect(() => {
-    const getUserById = async (id: number) => {
+    const getUserById = async (id: number | undefined) => {
       try {
         setUsuario(await getProfile(id));
       } catch (error) {
@@ -36,8 +36,6 @@ const Post: React.FC<PostType> = ({
 
     getUserById(id_usuario);
   }, []);
-
-  console.log(imagen);
 
   const formattedDate = new Date(created_at).toLocaleString('es-ES', {
     day: '2-digit',

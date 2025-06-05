@@ -1,23 +1,16 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { Post as PostType } from '@/types/Post';
-import { createNewPost } from '@/lib/posts';
+import React, { useState } from 'react';
+import { PostType } from '@/types/Types';
 import Comentario from '@/components/posts/Comentario';
-
-import { useParams } from 'next/navigation';
-import { load } from 'next/dist/compiled/@edge-runtime/primitives/load';
+import Image from 'next/image';
 
 export default function Home() {
   const [comentarios, setComentarios] = useState<PostType[]>([]);
-  const [loading, setLoading] = useState(false);
-  const params = useParams();
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const loadPage = async () => {};
-
-    loadPage();
-  }, []);
+  setLoading(false);
+  setComentarios([]);
 
   if (loading) {
     return (
@@ -40,10 +33,12 @@ export default function Home() {
           <p className="text-xl font-bold">Post </p>
         </div>
         <div className="flex w-full items-center gap-2 border-1 border-gray-400 p-2 shadow-sm">
-          <img
+          <Image
             src="/icons/close.svg"
             alt="Cerrar"
             className="h-6 w-6 cursor-pointer"
+            width={24}
+            height={24}
           />
 
           <form className="flex flex-1 items-center gap-2">

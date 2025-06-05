@@ -3,14 +3,14 @@ import { Heart, MessageCircle } from 'lucide-react';
 import React from 'react';
 import Post from '@/components/posts/Post';
 
-const Comentario: React.FC = (
-  id: string,
-  texto: string,
-  id_post: number,
-  id_usuario: string,
-  created_at: number,
-  updated_at: number
-) => {
+const Comentario = ({
+  id,
+  texto,
+  id_post,
+  id_usuario,
+  created_at,
+  updated_at,
+}: any) => {
   const [like, setLike] = React.useState(false);
 
   const formattedDate = new Date(created_at).toLocaleString('es-ES', {

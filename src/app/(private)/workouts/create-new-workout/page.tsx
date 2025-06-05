@@ -4,7 +4,6 @@ import { useRouter } from 'next/navigation';
 import useWorkoutStore from '@/stores/useWorkoutStore';
 import WorkoutExercise from '@/components/workouts/WorkoutExercise';
 import { createNewWorkout } from '@/lib/WorkoutRequests';
-import { useSearchParams } from 'next/navigation';
 
 export default function create_new_workout() {
   const router = useRouter();
@@ -14,10 +13,6 @@ export default function create_new_workout() {
     setDescription('');
     clearEjercicios();
   };
-
-  const searchParams = useSearchParams();
-  const mode = searchParams.get('mode') || 'create';
-  const isEditing = mode === 'edit';
 
   // Zustand Store for the workout
   const name = useWorkoutStore((state) => state.name);
@@ -63,7 +58,7 @@ export default function create_new_workout() {
               }
             }}
           >
-            {isEditing ? 'Edit' : 'Create'}
+            Create Workout
           </button>
         </section>
         <section className="flex w-full flex-col items-start justify-start gap-5 xl:gap-5">

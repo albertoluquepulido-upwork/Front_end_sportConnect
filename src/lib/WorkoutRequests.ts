@@ -1,6 +1,9 @@
 import { api } from '@/lib/utils';
+import { ParamValue } from 'next/dist/server/request/params';
 
-export const getWorkoutsByUserId = async (id: number | null | string) => {
+export const getWorkoutsByUserId = async (
+  id: ParamValue | number | null | string
+) => {
   try {
     if (!id) {
       id = localStorage.getItem('idUsuario');

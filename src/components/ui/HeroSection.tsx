@@ -18,7 +18,7 @@ export default function HeroSection() {
   return (
     <div
       ref={containerRef}
-      className="relative h-screen w-full bg-[url('/images/home/home_1.webp')] bg-cover bg-center"
+      className="relative h-screen w-full bg-[url('/images/Home/home_1.webp')] bg-cover bg-center"
     >
       <div className="absolute inset-0 bg-black/60"></div>
 

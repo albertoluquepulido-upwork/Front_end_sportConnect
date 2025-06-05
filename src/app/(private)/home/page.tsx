@@ -3,12 +3,14 @@
 import React, { useEffect, useState } from 'react';
 import CrearPost from '@/components/posts/CrearPost';
 import Post from '@/components/posts/Post';
-import { Post as PostType } from '@/types/Post';
+import { PostType } from '@/types/Types';
 import { api } from '@/lib/utils';
 import { createNewPost } from '@/lib/posts';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 import PostSkeletonList from '@/components/posts/PostSkeletonList';
+import axios from 'axios';
 
 export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -24,9 +26,11 @@ export default function Home() {
       try {
         const res = await api.get('/api/posts/latest/5');
         setPosts(res.data.data);
-      } catch (error: any) {
-        if (error.status === 403) {
-          router.replace('/login?error=Please verify your email address');
+      } catch (error) {
+        if (axios.isAxiosError(error)) {
+          if (error.status === 403) {
+            router.replace('/login?error=Please verify your email address');
+          }
         }
       } finally {
         setLoading(false);
@@ -34,7 +38,7 @@ export default function Home() {
     };
 
     fetchPosts();
-  }, []);
+  }, [router]);
 
   const handleClick = () => {
     setIsModalOpen(true);
@@ -47,19 +51,17 @@ export default function Home() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const nuevoPost: any = {
+    const nuevoPost: PostType = {
       titulo: title,
       texto: contenido,
       imagen,
+      created_at: new Date().toISOString(),
     };
 
     const response = await createNewPost(nuevoPost);
 
-    nuevoPost.created_at = new Date().toISOString();
-
     console.log('Response' + response);
     if (response.status === 201) {
-      console.log('Post creado con éxito');
       setPosts([nuevoPost, ...posts]);
       setIsModalOpen(false);
       setTitle('');
@@ -82,11 +84,13 @@ export default function Home() {
         <CrearPost isOpen={isModalOpen} onClose={handleClose}>
           <div className="mb-4 flex w-full items-center justify-between">
             <h2 className="text-xl font-bold">Publish a new post!</h2>
-            <img
+            <Image
               src="/icons/close.svg"
               alt="Logo"
               className="cursor-pointer"
               onClick={handleClose}
+              width={24}
+              height={24}
             />
           </div>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
