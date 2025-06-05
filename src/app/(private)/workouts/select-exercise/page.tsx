@@ -11,8 +11,9 @@ import {
 } from '@/lib/WorkoutRequests';
 import Exercise from '@/components/workouts/Exercise';
 import useWorkoutStore from '@/stores/useWorkoutStore';
+import { withAuth } from '@/components/auth/withAuth';
 
-export default function SelectExercise() {
+function SelectExercise() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [ejercicios, setEjercicios] = useState<any[]>([]);
@@ -259,3 +260,5 @@ export default function SelectExercise() {
     </div>
   );
 }
+
+export default withAuth(SelectExercise);

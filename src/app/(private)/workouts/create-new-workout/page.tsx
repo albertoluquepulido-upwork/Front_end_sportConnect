@@ -4,8 +4,9 @@ import { useRouter } from 'next/navigation';
 import useWorkoutStore from '@/stores/useWorkoutStore';
 import WorkoutExercise from '@/components/workouts/WorkoutExercise';
 import { createNewWorkout } from '@/lib/WorkoutRequests';
+import { withAuth } from '@/components/auth/withAuth';
 
-export default function create_new_workout() {
+function create_new_workout() {
   const router = useRouter();
 
   const limpiarStore = () => {
@@ -120,3 +121,5 @@ export default function create_new_workout() {
     </div>
   );
 }
+
+export default withAuth(create_new_workout);

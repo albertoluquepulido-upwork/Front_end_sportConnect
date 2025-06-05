@@ -19,6 +19,8 @@ import { useParams } from 'next/navigation';
 import { ChartRadarGridCircle } from '@/components/charts/chart1';
 import { ChartPieDonutText } from '@/components/charts/chart2';
 import { ChartLineDots } from '@/components/charts/chart3';
+import { withAuth } from '@/components/auth/withAuth';
+
 import { GetResponseUsuario, SetType } from '@/types/Types';
 import axios from 'axios';
 
@@ -53,7 +55,7 @@ const months = {
   12: 'december',
 };
 
-export default function Profile() {
+function Profile() {
   const [loading, setLoading] = useState(true);
 
   const [usuario, setUsuario] = useState<GetResponseUsuario>();
@@ -380,3 +382,5 @@ export default function Profile() {
     </div>
   );
 }
+
+export default withAuth(Profile);

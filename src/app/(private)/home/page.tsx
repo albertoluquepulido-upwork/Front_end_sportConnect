@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import CrearPost from '@/components/posts/CrearPost';
 import Post from '@/components/posts/Post';
+import { withAuth } from '@/components/auth/withAuth';
 import { PostType } from '@/types/Types';
 import { api } from '@/lib/utils';
 import { createNewPost } from '@/lib/posts';
@@ -10,9 +11,8 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 
 import PostSkeletonList from '@/components/posts/PostSkeletonList';
-import axios from 'axios';
 
-export default function Home() {
+function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [contenido, setContenido] = useState('');
@@ -27,11 +27,7 @@ export default function Home() {
         const res = await api.get('/api/posts/latest/5');
         setPosts(res.data.data);
       } catch (error) {
-        if (axios.isAxiosError(error)) {
-          if (error.status === 403) {
-            router.replace('/login?error=Please verify your email address');
-          }
-        }
+        console.error(error);
       } finally {
         setLoading(false);
       }
@@ -60,7 +56,6 @@ export default function Home() {
 
     const response = await createNewPost(nuevoPost);
 
-    console.log('Response' + response);
     if (response.status === 201) {
       setPosts([nuevoPost, ...posts]);
       setIsModalOpen(false);
@@ -135,3 +130,5 @@ export default function Home() {
     </div>
   );
 }
+
+export default withAuth(Home);

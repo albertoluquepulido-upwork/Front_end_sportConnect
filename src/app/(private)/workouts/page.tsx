@@ -4,8 +4,9 @@ import React, { useEffect, useState } from 'react';
 import { getWorkoutsByUserId } from '@/lib/WorkoutRequests';
 import Workout from '@/components/workouts/Workout';
 import { useRouter } from 'next/navigation';
+import { withAuth } from '@/components/auth/withAuth';
 
-export default function Home() {
+function Workouts() {
   const [entrenamientos, setEntrenamientos] = useState({ data: [] });
   const [loading, setLoading] = useState(true);
   const router = useRouter();
@@ -98,3 +99,5 @@ export default function Home() {
     </div>
   );
 }
+
+export default withAuth(Workouts);
