@@ -86,6 +86,7 @@ export const getLikeComment = async (
 
 export const createNewComment = async (text: string, id_post: string) => {
   try {
+    console.log(text, id_post);
     const response = await api.post(`/api/comentarios`, {
       texto: text,
       id_post: id_post,

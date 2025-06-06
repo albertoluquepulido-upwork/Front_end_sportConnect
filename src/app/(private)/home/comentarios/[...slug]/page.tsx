@@ -64,7 +64,7 @@ export default function Comments() {
           <p className="text-xl font-bold">Comments </p>
         </div>
 
-        <PostComentado {...post} />
+        {post && <PostComentado {...post} />}
         <div className="flex w-full items-center gap-2 border-1 border-gray-400 p-2 shadow-sm">
           <form
             className="flex flex-1 items-center gap-2"
@@ -74,7 +74,7 @@ export default function Comments() {
               type="text"
               placeholder="Escribe un comentario..."
               className="focus:ring-primary-400 h-10 w-2/3 flex-1 rounded-md bg-neutral-100 px-3 text-black shadow-sm focus:ring-2 focus:outline-none"
-              onBlur={(e) => setNewComentario(e.target.value)}
+              onChangeCapture={(e: any) => setNewComentario(e.target.value)}
             />
 
             <input
@@ -85,7 +85,7 @@ export default function Comments() {
           </form>
         </div>
         <Suspense fallback={<PostSkeletonList count={10} />}>
-          <div className="flex w-full flex-col items-center">
+          <div className="flex w-full flex-col items-center gap-2">
             {comentarios.map((comentario, index) => (
               <Comentario key={index} {...comentario} />
             ))}
