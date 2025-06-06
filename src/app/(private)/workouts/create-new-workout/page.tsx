@@ -25,12 +25,12 @@ function create_new_workout() {
   return (
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
       <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-15 xl:gap-10">
-        <section className="flex w-full flex-row items-center justify-between gap-5">
+        <section className="tablet:flex-row tablet:items-center flex w-full flex-col items-start justify-between gap-5">
           <div className="flex flex-row items-center gap-4">
             <img
               src="/icons/back-arrow.svg"
               alt="flecha-atras"
-              className="h-8 w-8 hover:cursor-pointer xl:h-10 xl:w-10"
+              className="h-7 w-7 hover:cursor-pointer xl:h-10 xl:w-10"
               onClick={() => {
                 router.push('/workouts');
                 limpiarStore();
@@ -41,7 +41,7 @@ function create_new_workout() {
             </h1>
           </div>
           <button
-            className="btn btn-neutral btn-dash w-[50] hover:cursor-pointer xl:w-[70] xl:text-[12pt]"
+            className="btn btn-neutral btn-dash hover:cursor-pointer xl:w-1/8 xl:text-[12pt]"
             onClick={async () => {
               const data = {
                 nombre: name,
