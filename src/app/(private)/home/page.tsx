@@ -1,16 +1,18 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import React, { useEffect, useState, useCallback, Suspense } from 'react';
+
 import CrearPost from '@/components/posts/CrearPost';
 import Post from '@/components/posts/Post';
 import { withAuth } from '@/components/auth/withAuth';
-import { PostType } from '@/types/Types';
+import PostSkeletonList from '@/components/posts/PostSkeletonList';
 import { api } from '@/lib/utils';
 import { createNewPost } from '@/lib/posts';
-import { useRouter } from 'next/navigation';
-import Image from 'next/image';
+import { PostType } from '@/types/Types';
 
-import PostSkeletonList from '@/components/posts/PostSkeletonList';
+import { useInView } from 'react-intersection-observer';
 
 function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -18,54 +20,70 @@ function Home() {
   const [contenido, setContenido] = useState('');
   const [imagen, setImagen] = useState('');
   const [posts, setPosts] = useState<PostType[]>([]);
-  const [loading, setLoading] = useState(true);
-  const router = useRouter();
+  const [ref, inView] = useInView();
 
-  useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        const res = await api.get('/api/posts/latest/5');
-        setPosts(res.data.data);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPosts();
-  }, [router]);
-
-  const handleClick = () => {
-    setIsModalOpen(true);
-  };
-
-  const handleClose = () => {
-    setIsModalOpen(false);
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    const nuevoPost: PostType = {
-      titulo: title,
-      texto: contenido,
-      imagen,
-      created_at: new Date().toISOString(),
-    };
-
-    const response = await createNewPost(nuevoPost);
-
-    if (response.status === 201) {
-      setPosts([nuevoPost, ...posts]);
-      setIsModalOpen(false);
-      setTitle('');
-      setContenido('');
-      setImagen('');
-    } else {
-      console.error('Error al crear el post');
+  const fetchPosts = async () => {
+    try {
+      const res = await api.get('/api/posts/latest/5');
+      setPosts((posts) => [...posts, ...res.data.data]);
+    } catch (error) {
+      console.error(error);
     }
   };
+
+  useEffect(() => {
+    if (inView) {
+      fetchPosts();
+    }
+  }, [inView]); // Sin dependencias
+
+  console.log(posts);
+
+  const handleClick = useCallback(() => {
+    setIsModalOpen(true);
+  }, []);
+
+  const handleClose = useCallback(() => {
+    setIsModalOpen(false);
+    setTitle('');
+    setContenido('');
+    setImagen('');
+  }, []);
+
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+
+      const nuevoPost: PostType = {
+        titulo: title,
+        texto: contenido,
+        imagen,
+        created_at: new Date().toISOString(),
+      };
+
+      try {
+        const response = await createNewPost(nuevoPost);
+
+        if (response.status === 201) {
+          const newPost = response.data.data || nuevoPost;
+          setPosts((prevPosts) => [newPost, ...prevPosts]);
+          setIsModalOpen(false);
+          setTitle('');
+          setContenido('');
+          setImagen('');
+        } else {
+          console.error('Error al crear el post');
+        }
+      } catch (error) {
+        console.error('Error al crear el post:', error);
+      }
+    },
+    [title, contenido, imagen]
+  );
+
+  const postList = React.useMemo(() => {
+    return posts.map((post, index) => <Post key={index} {...post} />);
+  }, [posts]);
 
   return (
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
@@ -117,15 +135,13 @@ function Home() {
           </form>
         </CrearPost>
 
-        {loading ? (
-          <PostSkeletonList count={5} />
-        ) : (
-          <div className="mt-8 flex w-full flex-col items-center gap-4">
-            {posts.map((post, index) => (
-              <Post key={index} {...post} />
-            ))}
+        <Suspense fallback={<PostSkeletonList count={5} />}>
+          <div className="mt-8 flex w-full flex-col items-center gap-2">
+            {postList}
           </div>
-        )}
+        </Suspense>
+
+        <div ref={ref}>loading...</div>
       </div>
     </div>
   );

@@ -1,20 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Heart, MessageCircle } from 'lucide-react';
-import { PostType } from '../../types/Types';
+import { PostType } from '@/types/Types';
 import { useRouter } from 'next/navigation';
 import { getProfile } from '@/lib/profile';
-
-const getUserById = async (id: number) => {
-  try {
-    const response = await getProfile(id);
-    return response.data;
-  } catch (error) {
-    console.error('Error fetching user:', error);
-    return null;
-  }
-};
+import { getLikes, createLike } from '@/lib/posts';
 
 const Post: React.FC<PostType> = ({
+  id,
   titulo,
   texto,
   imagen,
@@ -24,18 +16,34 @@ const Post: React.FC<PostType> = ({
   const router = useRouter();
   const [like, setLike] = useState(false);
   const [usuario, setUsuario] = useState<any>({ data: {} });
+  const [numLikes, setNumLikes] = useState<any>(0);
+  const [isLiking, setIsLiking] = useState(false);
+
+  const fetchData = async () => {
+    try {
+      // Obtener información del usuario
+      const userResponse = await getProfile(id_usuario);
+      setUsuario(userResponse);
+
+      // Obtener likes del POST
+      const likesResponse = await getLikes(id);
+      setNumLikes(likesResponse.data.length);
+
+      // Establecer el estado de like basado en la respuesta
+      if (likesResponse && typeof likesResponse.liked === 'boolean') {
+        setLike(likesResponse.liked);
+      }
+    } catch (error) {
+      console.error('Error fetching data:', error);
+    }
+  };
 
   useEffect(() => {
-    const getUserById = async (id: number | undefined) => {
-      try {
-        setUsuario(await getProfile(id));
-      } catch (error) {
-        console.error('Error fetching user:', error);
-      }
-    };
-
-    getUserById(id_usuario);
-  }, []);
+    // Solo ejecutar si tenemos los ID's necesarios
+    if (id_usuario && id) {
+      fetchData();
+    }
+  }, [id_usuario, id]);
 
   const formattedDate = new Date(created_at).toLocaleString('es-ES', {
     day: '2-digit',
@@ -45,14 +53,53 @@ const Post: React.FC<PostType> = ({
     minute: '2-digit',
   });
 
-  const handleLike = () => setLike((prev) => !prev);
+  const handleLike = async () => {
+    if (isLiking || !id) return;
+
+    setIsLiking(true);
+
+    try {
+      const newLikeState = !like;
+      const currentCount = numLikes;
+
+      setLike(newLikeState);
+
+      const response = await createLike(id, undefined);
+
+      // Actualizar con los datos reales del servidor
+      if (response && typeof response.liked === 'boolean') {
+        setLike(response.liked);
+        setNumLikes(currentCount + (newLikeState ? 1 : -1));
+      }
+    } catch (error) {
+      console.error('Error toggling like:', error);
+
+      // Revertir cambios en caso de error
+      setLike(like);
+      if (numLikes) {
+        setNumLikes((prev: any) => ({
+          ...prev,
+        }));
+      }
+    } finally {
+      setIsLiking(false);
+    }
+  };
+
+  // Función helper para obtener el contador de likes de forma segura
+  const getLikeCount = () => {
+    if (!numLikes || typeof numLikes !== 'number' || isNaN(numLikes)) {
+      return 0;
+    }
+    return numLikes;
+  };
 
   return (
     <div className="w-full border border-gray-400 bg-white p-4 shadow-sm">
       {/* Header */}
       <div
-        className="mb-2 flex items-center gap-4"
-        onClick={() => router.push(`/profile/${id_usuario}`)}
+        className="mb-2 flex cursor-pointer items-center gap-4"
+        onClick={() => router.push(`/profile/${usuario.data.id}`)}
         aria-label={`Ir al perfil del usuario ${id_usuario}`}
       >
         <img
@@ -81,14 +128,25 @@ const Post: React.FC<PostType> = ({
 
       {/* Footer Actions */}
       <div className="flex items-center justify-around border-t pt-2 text-gray-700">
-        <button onClick={handleLike} aria-label="Like">
+        <button
+          onClick={handleLike}
+          disabled={isLiking}
+          aria-label="Like"
+          className={`flex items-center gap-1 transition-opacity ${
+            isLiking ? 'cursor-not-allowed opacity-50' : 'hover:opacity-80'
+          }`}
+        >
           <Heart
-            className="h-5 w-5"
+            className={`h-5 w-5 transition-all ${isLiking ? 'scale-110' : ''}`}
             fill={like ? 'red' : 'none'}
             color={like ? 'red' : 'currentColor'}
           />
+          <span className="text-sm">{getLikeCount()}</span>
         </button>
-        <button aria-label="Comment">
+        <button
+          aria-label="Comment"
+          onClick={() => router.push(`/home/comentarios/${id}`)}
+        >
           <MessageCircle className="h-5 w-5" />
         </button>
       </div>

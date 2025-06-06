@@ -27,7 +27,7 @@ export default function Aside() {
 
   return (
     <aside className="tablet:w-20 laptop:w-60 laptop:px-4 bg-secondary-300 fixed flex h-full w-15 flex-col gap-10 p-1 py-6 lg:py-10">
-      <Link href="/" className="flex justify-center">
+      <Link href="/home" className="flex justify-center">
         <Image
           src={logoSrc}
           alt="Logo"

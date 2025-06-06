@@ -1,65 +1,96 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { PostType } from '@/types/Types';
 import Comentario from '@/components/posts/Comentario';
-import Image from 'next/image';
+import { getComments } from '@/lib/comments';
+import { useParams } from 'next/navigation';
+import { getPostById } from '@/lib/posts';
+import PostComentado from '@/components/posts/PostComentado';
+import PostSkeletonList from '@/components/posts/PostSkeletonList';
+import { createNewComment } from '@/lib/posts';
 
-export default function Home() {
+export default function Comments() {
+  const [post, setPost] = useState<PostType>();
   const [comentarios, setComentarios] = useState<PostType[]>([]);
   const [loading, setLoading] = useState(true);
+  const [newComentario, setNewComentario] = useState<string>('');
+  const params = useParams();
 
-  setLoading(false);
-  setComentarios([]);
+  const fetchComments = async () => {
+    try {
+      const response = await getComments(params.slug as string);
 
-  if (loading) {
-    return (
-      <div
-        id="main_landing"
-        className="flex h-full min-h-screen w-full flex-col items-center justify-center"
-      >
-        <span className="loading loading-spinner loading-xl"></span>
-      </div>
-    );
-  }
+      setComentarios(response.data);
+    } catch (error) {
+      console.error('Error fetching comments:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchPost = async () => {
+    try {
+      const response = await getPostById(params.slug as string);
+
+      setPost(response.data);
+    } catch (error) {
+      console.error('Error fetching post:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchComments();
+    fetchPost();
+  }, [params.slug]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    console.log(newComentario);
+    console.log(post?.id);
+    const response = await createNewComment(newComentario, post?.id as string);
+
+    if (response) {
+      setNewComentario('');
+      setComentarios((prev) => [...prev, response.data]);
+    }
+  };
 
   return (
-    <div
-      id="main_landing"
-      className="flex h-full min-h-screen w-full flex-col items-center"
-    >
-      <div className="tablet:mx-20 laptop:mx-60 mx-4 w-full max-w-4xl">
-        <div className="mb-8 flex w-full flex-row items-center justify-between gap-4 pt-8">
-          <p className="text-xl font-bold">Post </p>
+    <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
+      <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-2">
+        <div className="mb-8 flex w-full flex-row items-center justify-between gap-2 pt-8">
+          <p className="text-xl font-bold">Comments </p>
         </div>
-        <div className="flex w-full items-center gap-2 border-1 border-gray-400 p-2 shadow-sm">
-          <Image
-            src="/icons/close.svg"
-            alt="Cerrar"
-            className="h-6 w-6 cursor-pointer"
-            width={24}
-            height={24}
-          />
 
-          <form className="flex flex-1 items-center gap-2">
+        <PostComentado {...post} />
+        <div className="flex w-full items-center gap-2 border-1 border-gray-400 p-2 shadow-sm">
+          <form
+            className="flex flex-1 items-center gap-2"
+            onSubmit={handleSubmit}
+          >
             <input
               type="text"
               placeholder="Escribe un comentario..."
-              className="focus:ring-secondary-300 h-10 flex-1 rounded-md bg-neutral-100 px-3 text-black shadow-sm focus:ring-2 focus:outline-none"
+              className="focus:ring-primary-400 h-10 w-2/3 flex-1 rounded-md bg-neutral-100 px-3 text-black shadow-sm focus:ring-2 focus:outline-none"
+              onBlur={(e) => setNewComentario(e.target.value)}
             />
 
             <input
               type="submit"
               value="Enviar"
-              className="bg-primary-400 rounded px-4 py-2 font-semibold text-white"
+              className="btn btn-neutral btn-dash w-1/3 rounded px-4 py-2 font-semibold xl:w-1/7"
             />
           </form>
         </div>
-        <div className="flex w-full flex-col items-center">
-          {comentarios.map((comentario, index) => (
-            <Comentario key={index} {...comentario} />
-          ))}
-        </div>
+        <Suspense fallback={<PostSkeletonList count={10} />}>
+          <div className="flex w-full flex-col items-center">
+            {comentarios.map((comentario, index) => (
+              <Comentario key={index} {...comentario} />
+            ))}
+          </div>
+        </Suspense>
       </div>
     </div>
   );

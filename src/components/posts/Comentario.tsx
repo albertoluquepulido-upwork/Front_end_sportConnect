@@ -1,17 +1,39 @@
 import { Heart, MessageCircle } from 'lucide-react';
 
-import React from 'react';
-import Post from '@/components/posts/Post';
+import React, { useEffect, useState } from 'react';
+import { getProfile } from '@/lib/profile';
+import { createLike, getLikeComment } from '@/lib/posts';
 
-const Comentario = ({
-  id,
-  texto,
-  id_post,
-  id_usuario,
-  created_at,
-  updated_at,
-}: any) => {
-  const [like, setLike] = React.useState(false);
+const Comentario = ({ id, texto, id_post, id_usuario, created_at }: any) => {
+  const [like, setLike] = useState(false);
+  const [usuario, setUsuario] = useState<any>({ data: {} });
+  const [numLikes, setNumLikes] = useState<any>(0);
+  const [isLiking, setIsLiking] = useState(false);
+
+  const fetchData = async () => {
+    try {
+      // Obtener información del usuario
+      const userResponse = await getProfile(id_usuario);
+      setUsuario(userResponse);
+
+      const likesResponse = await getLikeComment(id);
+      setNumLikes(likesResponse.data.length);
+
+      // Establecer el estado de like basado en la respuesta
+      if (likesResponse && typeof likesResponse.liked === 'boolean') {
+        setLike(likesResponse.liked);
+      }
+    } catch (error) {
+      console.error('Error fetching data:', error);
+    }
+  };
+
+  useEffect(() => {
+    // Solo ejecutar si tenemos los ID's necesarios
+    if (id_usuario && id) {
+      fetchData();
+    }
+  }, [id_usuario, id]);
 
   const formattedDate = new Date(created_at).toLocaleString('es-ES', {
     day: '2-digit',
@@ -21,7 +43,46 @@ const Comentario = ({
     minute: '2-digit',
   });
 
-  const handleLike = () => setLike((prev) => !prev);
+  const handleLike = async () => {
+    if (isLiking || !id) return;
+
+    setIsLiking(true);
+
+    try {
+      const newLikeState = !like;
+      const currentCount = numLikes;
+
+      setLike(newLikeState);
+
+      const response = await createLike(undefined, id);
+
+      // Actualizar con los datos reales del servidor
+      if (response && typeof response.liked === 'boolean') {
+        setLike(response.liked);
+        setNumLikes(currentCount + (newLikeState ? 1 : -1));
+      }
+    } catch (error) {
+      console.error('Error toggling like:', error);
+
+      // Revertir cambios en caso de error
+      setLike(like);
+      if (numLikes) {
+        setNumLikes((prev: any) => ({
+          ...prev,
+        }));
+      }
+    } finally {
+      setIsLiking(false);
+    }
+  };
+
+  // Función helper para obtener el contador de likes de forma segura
+  const getLikeCount = () => {
+    if (!numLikes || typeof numLikes !== 'number' || isNaN(numLikes)) {
+      return 0;
+    }
+    return numLikes;
+  };
 
   return (
     <div className="w-full rounded-md border border-gray-400 bg-white p-4 shadow-sm">
@@ -29,38 +90,39 @@ const Comentario = ({
       <div className="mb-2 flex items-center justify-between gap-4">
         <div className="flex items-center justify-between gap-4">
           <img
-            src={`https://picsum.photos/200/300/?blur`}
-            alt={`Usuario ${id_usuario}`}
+            src={usuario.data.avatar || '/icons/logos/avatar.svg'}
+            alt={usuario.data.nombre_usuario}
             className="h-10 w-10 rounded-full object-cover"
           />
           <div>
-            <p className="font-semibold">Usuario {id_usuario}</p>
-            <p className="text-sm text-gray-500">{formattedDate}</p>
+            <p className="font-semibold">{usuario.data.nombre_usuario}</p>
+            <p className="tablet:inline-block hidden text-sm text-gray-500">
+              {formattedDate}
+            </p>
           </div>
         </div>
 
-        <button onClick={handleLike} aria-label="Like">
+        <button
+          onClick={handleLike}
+          disabled={isLiking}
+          aria-label="Like"
+          className={`flex items-center gap-1 transition-opacity ${
+            isLiking ? 'cursor-not-allowed opacity-50' : 'hover:opacity-80'
+          }`}
+        >
           <Heart
-            className="h-5 w-5"
+            className={`h-5 w-5 transition-all ${isLiking ? 'scale-110' : ''}`}
             fill={like ? 'red' : 'none'}
             color={like ? 'red' : 'currentColor'}
           />
+          <span className="text-sm">{getLikeCount()}</span>
         </button>
       </div>
 
       {/* Body */}
       <div className="mb-4">
-        <p className="mb-2 text-sm text-gray-800">{texto}</p>
-        {/*{imagen && (
-          <img
-            src={imagen}
-            alt="Imagen del post"
-            className="mt-2 max-h-[300px] w-full rounded-md object-cover"
-          />
-        )}*/}
+        <p className="text-md mb-2 text-gray-800">{texto}</p>
       </div>
-
-      {/* Footer Actions */}
     </div>
   );
 };

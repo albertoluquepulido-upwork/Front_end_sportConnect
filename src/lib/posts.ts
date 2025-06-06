@@ -19,7 +19,6 @@ export const posts = async (nposts: number) => {
 
 export const createNewPost = async (data: any) => {
   try {
-    console.log(data);
     const response = await api.post('/api/posts', data);
 
     return response;
@@ -29,7 +28,7 @@ export const createNewPost = async (data: any) => {
   }
 };
 
-export const getPostById = async (id: number) => {
+export const getPostById = async (id: number | string) => {
   try {
     const response = await api.get(`/api/posts/${id}`);
 
@@ -40,6 +39,61 @@ export const getPostById = async (id: number) => {
     return response.data;
   } catch (error) {
     console.error('Error fetching post by ID:', error);
+    throw error;
+  }
+};
+
+export const getLikes = async (postId: string | undefined) => {
+  try {
+    const response = await api.get(`/api/likes/post/${postId}`);
+
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching likes:', error);
+    throw error;
+  }
+};
+
+export const createLike = async (
+  postId?: string | number | undefined,
+  commentId?: string | number | undefined
+) => {
+  try {
+    const response = await api.post(`/api/likes`, {
+      id_post: postId ?? null,
+      id_comentario: commentId ?? null,
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error('Error toggling like:', error);
+    throw error;
+  }
+};
+
+export const getLikeComment = async (
+  commentId: string | number | undefined
+) => {
+  try {
+    const response = await api.get(`/api/likes/comentario/${commentId}`);
+
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching likes:', error);
+    throw error;
+  }
+};
+
+export const createNewComment = async (text: string, id_post: string) => {
+  try {
+    const response = await api.post(`/api/comentarios`, {
+      texto: text,
+      id_post: id_post,
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching likes:', error);
     throw error;
   }
 };

@@ -1,5 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { PostType } from '@/types/Types';
+import { getProfile } from '@/lib/profile';
+
+import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 const PostComentado: React.FC<PostType> = ({
   id,
@@ -16,18 +20,44 @@ const PostComentado: React.FC<PostType> = ({
     hour: '2-digit',
     minute: '2-digit',
   });
+  const [usuario, setUsuario] = React.useState<any>({ data: {} });
+  const router = useRouter();
 
+  const fetchData = async () => {
+    try {
+      // Obtener información del usuario
+      const userResponse = await getProfile(id_usuario);
+      setUsuario(userResponse);
+
+      // Obtener likes del POST
+    } catch (error) {
+      console.error('Error fetching data:', error);
+    }
+  };
+
+  useEffect(() => {
+    // Solo ejecutar si tenemos los ID's necesarios
+    if (id_usuario && id) {
+      fetchData();
+    }
+  }, [id_usuario, id]);
   return (
     <div className="w-full border-1 border-gray-400 bg-white p-4 shadow-sm">
       {/* Header */}
-      <div className="mb-2 flex items-center gap-4">
-        <img
-          src={`/images/users/${id_usuario}.jpg`}
+      <div
+        className="mb-2 flex cursor-pointer items-center gap-4"
+        onClick={() => router.push(`/profile/${usuario.data.id}`)}
+        aria-label={`Ir al perfil del usuario ${id_usuario}`}
+      >
+        <Image
+          src={`${usuario.data.avatar || '/icons/logos/avatar.svg'}`}
           alt={`Usuario ${id_usuario}`}
           className="h-10 w-10 rounded-full object-cover"
+          width={24}
+          height={24}
         />
         <div>
-          <p className="font-semibold">Usuario {id_usuario}</p>
+          <p className="font-semibold">{usuario.data.nombre_usuario}</p>
           <p className="text-sm text-gray-500">{formattedDate}</p>
         </div>
       </div>
@@ -37,10 +67,13 @@ const PostComentado: React.FC<PostType> = ({
         <h3 className="text-md mb-1 font-bold">{titulo}</h3>
         <p className="mb-2 text-sm text-gray-800">{texto}</p>
         {imagen && (
-          <img
+          <Image
             src={imagen}
             alt="Imagen del post"
             className="mt-2 max-h-[300px] w-full rounded-md object-cover"
+            width={500}
+            height={200}
+            priority={true}
           />
         )}
       </div>
