@@ -9,6 +9,7 @@ import { getPostById } from '@/lib/posts';
 import PostComentado from '@/components/posts/PostComentado';
 import PostSkeletonList from '@/components/posts/PostSkeletonList';
 import { createNewComment } from '@/lib/posts';
+import { CircleX } from 'lucide-react';
 
 export default function Comments() {
   const [post, setPost] = useState<PostType>();
@@ -65,7 +66,7 @@ export default function Comments() {
         </div>
 
         {post && <PostComentado {...post} />}
-        <div className="flex w-full items-center gap-2 border-1 border-gray-400 p-2 shadow-sm">
+        <div className="flex w-full items-center gap-2 border-[0.000001vh] border-gray-300 bg-white p-2 py-4 shadow-sm">
           <form
             className="flex flex-1 items-center gap-2"
             onSubmit={handleSubmit}
@@ -86,9 +87,21 @@ export default function Comments() {
         </div>
         <Suspense fallback={<PostSkeletonList count={10} />}>
           <div className="flex w-full flex-col items-center gap-2">
-            {comentarios.map((comentario, index) => (
-              <Comentario key={index} {...comentario} />
-            ))}
+            {comentarios.length !== 0 ? (
+              <div className="flex w-full flex-col items-start gap-2">
+                {comentarios.map((comentario, index) => (
+                  <Comentario key={index} {...comentario} />
+                ))}
+              </div>
+            ) : (
+              <div className="fondo-entrenamientos flex w-full flex-col items-center gap-4">
+                <CircleX className="h-5 w-5 text-red-500 xl:h-7 xl:w-7" />
+
+                <p className="text-md text-center">
+                  There is no comments yet. Be the first to comment!
+                </p>
+              </div>
+            )}
           </div>
         </Suspense>
       </div>

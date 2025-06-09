@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import {
   getFilteredExercises,
   getCategories,
@@ -134,7 +134,14 @@ function SelectExercise() {
   };
 
   if (loading) {
-    return <div>Cargando...</div>;
+    return (
+      <div
+        id="main_landing"
+        className="flex h-full min-h-screen w-full flex-col items-center justify-center"
+      >
+        <span className="loading loading-spinner loading-xl"></span>
+      </div>
+    );
   }
 
   return (
