@@ -1,14 +1,27 @@
-import React from 'react';
+'use client';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { useTheme } from 'next-themes';
 
 const Header = () => {
+  const { theme } = useTheme();
+  const [logoSrc, setLogoSrc] = useState<string>('/icons/logos/sin_fondo.svg');
+
+  useEffect(() => {
+    setLogoSrc(
+      theme === 'light'
+        ? '/icons/logos/sin_fondo.svg'
+        : '/icons/logos/sin-fondo-blanco.svg'
+    );
+  }, [theme]);
+
   return (
     <header className="laptop:h-[143] bg-sidebar text-sidebar-foreground z-40 flex h-[72] w-full items-center justify-around p-4">
       <div className="tablet:mx-20 laptop:mx-60 mx-4 flex w-full flex-row items-center justify-between">
         <Link href="/">
           <img
-            src="/icons/logos/sin_fondo.svg"
+            src={logoSrc}
             alt="Logo"
             className="h-auto w-20 lg:w-23 xl:w-40"
           />

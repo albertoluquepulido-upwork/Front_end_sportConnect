@@ -26,6 +26,7 @@ import { toast } from 'sonner';
 import { ChartColumnBig, DumbbellIcon } from 'lucide-react';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 
 const muscleGroups = {
   arms: ['biceps', 'triceps', 'forearms'],
@@ -278,15 +279,16 @@ function Profile() {
             {
               //@ts-ignore
               usuario.data.propietario === false ? (
-                <button
-                  className="btn btn-neutral btn-dash justify-self-end"
+                <Button
+                  variant="default"
+                  className="justify-self-end"
                   onClick={() => {
                     //@ts-ignore
                     setSeguido(handleFollow(seguido, usuario.data.id));
                   }}
                 >
                   {seguido ? 'Unfollow' : 'Follow'}
-                </button>
+                </Button>
               ) : (
                 <></>
               )

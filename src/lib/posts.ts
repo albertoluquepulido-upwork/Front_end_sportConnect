@@ -44,13 +44,13 @@ export const getPostById = async (id: number | string) => {
     const response = await api.get(`/api/posts/${id}`);
 
     if (response.status !== 200) {
-      throw new Error('Post not found');
+      return 404;
     }
 
     return response.data;
-  } catch (error) {
-    console.error('Error fetching post by ID:', error);
-    throw error;
+  } catch (error: any) {
+    console.warn('Error fetching post by ID:', error);
+    return 404;
   }
 };
 

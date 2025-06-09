@@ -15,7 +15,7 @@ export default function DashboardLayout({
   return (
     <>
       <Aside />
-      <main className="tablet:ml-20 laptop:ml-60 bg-background ml-15 flex-grow px-4 py-6 lg:py-10">
+      <main className="tablet:ml-20 bg-background z-10 ml-15 flex-grow px-4 py-6 lg:py-10 xl:ml-60">
         {children}
         <Toaster />
       </main>

@@ -46,7 +46,7 @@ export default function Comments() {
   useEffect(() => {
     fetchComments();
     fetchPost();
-  }, []);
+  }, [params.slug]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,7 +74,9 @@ export default function Comments() {
       </div>
     );
   } else {
-    if (!post) {
+    console.log(post);
+    //@ts-ignore
+    if (post === 404) {
       redirect('/not-found');
       return;
     }

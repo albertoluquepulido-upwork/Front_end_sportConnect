@@ -12,12 +12,12 @@ const exercise = ({ name, primaryMuscle, instructions, images }: any) => {
         <h3 className="text-[12pt] font-bold xl:text-[15pt]">{name}</h3>
         <ul className="hidden xl:inline-block">
           {instructions.map((instruction: string, index: number) => (
-            <li key={index} className="text-[9pt] text-gray-500">
+            <li key={index} className="text-card-foreground text-[9pt]">
               {index + 1}. {instruction}
             </li>
           ))}
         </ul>
-        <p className="text-[10pt] text-gray-400">
+        <p className="text-card-foreground text-[10pt]">
           Primary Muscles: {primaryMuscle[0]}
         </p>
       </div>

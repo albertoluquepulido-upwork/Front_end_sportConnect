@@ -42,7 +42,7 @@ function create_new_workout() {
             </h1>
           </div>
           <Button
-            variant="secondary"
+            variant="default"
             className="hover:cursor-pointer xl:w-1/8 xl:text-[12pt]"
             onClick={async () => {
               const data = {
@@ -115,7 +115,7 @@ function create_new_workout() {
           ))
         )}
         <Button
-          variant="secondary"
+          variant="default"
           className="w-full text-xs xl:text-[12pt]"
           onClick={() => router.push('/workouts/select-exercise')}
         >

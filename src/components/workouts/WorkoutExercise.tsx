@@ -47,8 +47,8 @@ const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
             <tr
               key={index}
               className={
-                'bg-secondary/30 rounded-2xl align-middle text-[9pt] font-normal shadow-sm' +
-                (serie.acabado ? ' bg-secondary/100' : 'bg-white')
+                'bg-secondary rounded-2xl align-middle text-[9pt] font-normal shadow-sm' +
+                (serie.acabado ? ' bg-success text-success-foreground' : '')
               }
               draggable="true"
               onDragEnd={() => {
@@ -90,6 +90,7 @@ const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
               <td className="flex justify-center py-2">
                 <Check
                   className="hover:cursor-pointer"
+                  color="bg-success-foreground"
                   onClick={() => {
                     const updatedSeries = [...series];
                     updatedSeries[index].acabado =
@@ -104,7 +105,7 @@ const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
       </table>
 
       <Button
-        variant="secondary"
+        variant="default"
         className="w-full py-2 text-xs hover:cursor-pointer xl:text-[12pt]"
         onClick={() => {
           setSeries([...series, { acabado: false, repeticiones: 0, peso: 0 }]);

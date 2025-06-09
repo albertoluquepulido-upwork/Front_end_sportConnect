@@ -4,6 +4,7 @@ import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import { useWindowWidth } from '@/hooks/useWindowWidth';
 import Image from 'next/image';
+import { Moon, Sun } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,9 +16,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
-  BadgeAlert,
-  BadgeCheck,
-  BadgeMinusIcon,
   ChevronsUpDown,
   LogOut,
   HomeIcon,
@@ -26,8 +24,8 @@ import {
   DumbbellIcon,
 } from 'lucide-react';
 import { logout } from '@/lib/auth';
+
 import { useTheme } from 'next-themes';
-import { ModeToggle } from '@/components/common/ModeToggle';
 
 export default function Aside() {
   const width = useWindowWidth();
@@ -35,12 +33,13 @@ export default function Aside() {
   const [logoSrc, setLogoSrc] = useState<string>('/icons/logos/sin_fondo.svg');
   const [nombreUsuario, setNombreUsuario] = useState<string>();
   const [avatar, setAvatar] = useState<string>('icons/logos/avatar.svg');
-  const { theme } = useTheme();
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const storedId = localStorage.getItem('idUsuario');
     const storedNombreUsuario = localStorage.getItem('nombreUsuario');
     const storedAvatar = localStorage.getItem('avatar');
+
     if (storedId) {
       setIdUsuario(storedId);
     }
@@ -62,10 +61,10 @@ export default function Aside() {
           ? '/icons/logos/logotipo-header2.svg'
           : '/icons/logos/blanco.svg'
     );
-  }, [idUsuario, width, theme]);
+  }, [width, theme]);
 
   return (
-    <aside className="tablet:w-20 laptop:w-60 laptop:px-4 bg-sidebar border-b-sidebar-border fixed flex h-full w-15 flex-col justify-between gap-10 border p-1 py-6 shadow-inner lg:py-10">
+    <aside className="tablet:w-20 bg-sidebar border-b-sidebar-border fixed z-50 flex h-full w-15 flex-col justify-between gap-10 border p-1 py-6 shadow-inner lg:py-10 xl:w-60 xl:px-4">
       <nav className="text-sidebar-foreground flex flex-col items-center gap-10 xl:items-baseline">
         <Link href="/home" className="mb-5 flex justify-center">
           <Image
@@ -79,33 +78,32 @@ export default function Aside() {
         </Link>
 
         <Link href="/home" className={'elementos-aside'}>
-          <HomeIcon className="tablet:w-6 laptop:w-8 h-auto w-5" />
-          <span className="font-inter text-primary-700 laptop:inline hidden">
+          <HomeIcon />
+          <span className="font-inter text-primary-700 hidden xl:inline">
             Home
           </span>
         </Link>
 
         <Link href="/workouts" className="elementos-aside">
           <DumbbellIcon />
-          <span className="font-inter text-primary-700 laptop:inline hidden">
+          <span className="font-inter text-primary-700 hidden xl:inline">
             Workouts
           </span>
         </Link>
 
         <Link href={`/profile/${idUsuario}`} className="elementos-aside">
           <UserIcon />
-          <span className="font-inter text-primary-700 laptop:inline hidden">
+          <span className="font-inter text-primary-700 hidden xl:inline">
             Profile
           </span>
         </Link>
 
         <Link href="/settings" className="elementos-aside">
           <SettingsIcon />
-          <span className="font-inter text-primary-700 laptop:inline hidden">
+          <span className="font-inter text-primary-700 hidden xl:inline">
             Settings
           </span>
         </Link>
-        <ModeToggle />
       </nav>
 
       <DropdownMenu>
@@ -145,18 +143,18 @@ export default function Aside() {
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
+          <DropdownMenuLabel>
+            <span>Toggle theme</span>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuItem className="bg-green-200 text-green-700">
-              <BadgeCheck color={'green'} />
-              Online
+            <DropdownMenuItem onClick={() => setTheme('light')}>
+              <Sun />
+              Light
             </DropdownMenuItem>
-            <DropdownMenuItem className="text-yellow-500">
-              <BadgeAlert color="orange" />
-              Don't disturb
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <BadgeMinusIcon color="red" />
-              Offline
+            <DropdownMenuItem onClick={() => setTheme('dark')}>
+              <Moon />
+              Dark
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
@@ -164,6 +162,7 @@ export default function Aside() {
             <LogOut />
             Log out
           </DropdownMenuItem>
+          <DropdownMenuGroup></DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
     </aside>

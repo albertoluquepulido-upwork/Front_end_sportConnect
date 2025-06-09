@@ -8,8 +8,8 @@ import { EditSecurity } from '@/components/common/EditSecurity';
 function settings() {
   return (
     <div className="flex flex-col items-center">
-      <div className="fondo-entrenamientos w-1/2">
-        <h1 className="text-2xl font-bold">Settings Page</h1>
+      <div className="fondo-entrenamientos tablet:w-1/2">
+        <h1 className="text:text-lg font-bold xl:text-2xl">Settings Page</h1>
 
         <div className="justify- flex flex-col items-start">
           <div className="mt-10 flex w-full flex-row items-center justify-between gap-4">
