@@ -16,6 +16,8 @@ export function withAuth<P>(WrappedComponent: React.ComponentType<P>) {
             withCredentials: true,
           });
 
+          console.log(response);
+
           const verified = response.data;
           if (!verified) {
             redirect(
@@ -25,6 +27,10 @@ export function withAuth<P>(WrappedComponent: React.ComponentType<P>) {
             setLoading(false);
           }
         } catch (error) {
+          //@ts-expect-error
+          if (error.status === 403) {
+            redirect('/login?error=Please verify your email before loggin In.');
+          }
           redirect(
             '/login?error=Your session has expired. Please log in again.'
           );

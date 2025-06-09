@@ -1,4 +1,5 @@
 import { api } from '@/lib/utils';
+import FormData from 'form-data';
 
 export const posts = async (nposts: number) => {
   try {
@@ -19,7 +20,17 @@ export const posts = async (nposts: number) => {
 
 export const createNewPost = async (data: any) => {
   try {
-    const response = await api.post('/api/posts', data);
+    const formData = new FormData();
+
+    if (data.titulo) formData.append('titulo', data.titulo);
+    if (data.texto) formData.append('texto', data.texto);
+    if (data.imagen) formData.append('imagen', data.imagen[0]);
+
+    const response = await api.post('/api/posts', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
 
     return response;
   } catch (e) {

@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 const Footer = () => {
   return (
@@ -23,16 +24,16 @@ const Footer = () => {
 
         <section className="tablet:order-1 flex flex-col gap-2">
           <h3 className="font-bold">SportConnect</h3>
-          <a href="">Login</a>
-          <a href="">Sign up</a>
-          <a href="">Features</a>
+          <Link href="/login">Login</Link>
+          <Link href="/signUp1">Sign up</Link>
+          <Link href="/">Features</Link>
         </section>
 
         <section className="tablet:order-3 flex flex-col gap-2">
           <h3 className="font-bold">Contact</h3>
-          <a href="">SportConnect@gmail.com</a>
+          <a href="mailto:sportconnect@gmail.com">SportConnect@gmail.com</a>
           <a href="">@sportconnect</a>
-          <a href="">+34 722 30 04 06</a>
+          <a href="tel:+34722300406">+34 722 30 04 06</a>
         </section>
       </div>
     </footer>

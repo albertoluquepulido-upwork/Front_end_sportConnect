@@ -5,6 +5,7 @@ import useWorkoutStore from '@/stores/useWorkoutStore';
 import WorkoutExercise from '@/components/workouts/WorkoutExercise';
 import { createNewWorkout } from '@/lib/WorkoutRequests';
 import { withAuth } from '@/components/auth/withAuth';
+import { toast } from 'sonner';
 
 function create_new_workout() {
   const router = useRouter();
@@ -55,6 +56,13 @@ function create_new_workout() {
               if (response.status === 201) {
                 limpiarStore();
 
+                toast('Workout created successfully', {
+                  description: new Date().toLocaleString(),
+                  action: {
+                    label: 'Close',
+                    onClick: () => console.log('Closed'),
+                  },
+                });
                 router.push('/workouts');
               }
             }}

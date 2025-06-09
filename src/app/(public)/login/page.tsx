@@ -8,6 +8,7 @@ import ErrorAlert from '@/components/error/ErrorAlert';
 export default function Page() {
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
+  const [error, setError] = React.useState<string | null>(null);
 
   return (
     <div
@@ -44,9 +45,14 @@ export default function Page() {
                 type="password"
                 id="contrasena"
                 name="contrasena"
-                className="focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none"
                 onChange={(e) => setPassword(e.target.value)}
+                className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${error ? 'border-2 border-red-500' : 'border-gray-300'}`}
               />
+              {error && (
+                <div className="text-sm text-red-500">
+                  Invalid email or password
+                </div>
+              )}
             </fieldset>
 
             <button
@@ -55,8 +61,12 @@ export default function Page() {
                 e.preventDefault();
                 const resultado = await login(email, password);
 
+                //@ts-ignore
                 if (resultado.status === 200) {
                   redirect('/home');
+                } else {
+                  console.log('Errors');
+                  setError('Invalid email or password');
                 }
               }}
             >

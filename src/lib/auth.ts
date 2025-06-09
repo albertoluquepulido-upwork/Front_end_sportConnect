@@ -18,16 +18,14 @@ export const login = async (email: string, password: string) => {
       password,
     });
 
-    if (response.status !== 200) {
-      throw new Error('Login failed');
-    }
-
     localStorage.setItem('idUsuario', response.data.user.id);
+    localStorage.setItem('nombreUsuario', response.data.user.nombre_usuario);
+    localStorage.setItem('avatar', response.data.user.avatar);
 
     return response;
   } catch (error) {
-    console.error('Error logging in:', error);
-    throw error;
+    console.warn('Error logging in:', error);
+    return 'Error logging in';
   }
 };
 
@@ -52,5 +50,19 @@ export const registerUser = async (
     console.log('Respuesta:', response.data);
   } catch (err) {
     console.error('Error en la petición:', err);
+  }
+};
+
+export const logout = async () => {
+  try {
+    const response = await api.get('/api/logout');
+    localStorage.removeItem('idUsuario');
+    localStorage.removeItem('nombreUsuario');
+    localStorage.removeItem('avatar');
+    window.location.href = '/';
+    return response;
+  } catch (error) {
+    console.warn('Error logging out:', error);
+    return 'Error logging out';
   }
 };

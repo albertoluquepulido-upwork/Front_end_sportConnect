@@ -1,5 +1,6 @@
 import { api } from '@/lib/utils';
 import { ParamValue } from 'next/dist/server/request/params';
+import FormData from 'form-data';
 
 export async function getProfile(id: ParamValue | number | null | string) {
   try {
@@ -7,7 +8,8 @@ export async function getProfile(id: ParamValue | number | null | string) {
 
     return response.data;
   } catch (error: any) {
-    console.error('Error fetching profile:', error);
+    console.warn('Error fetching profile:', error);
+    return 404;
   }
 }
 
@@ -62,5 +64,47 @@ export async function unFollow(id: number) {
   } catch (error: any) {
     console.error('Error checking followed status:', error);
     throw error;
+  }
+}
+
+export async function updateUser(data: any) {
+  try {
+    const idUsuario = localStorage.getItem('idUsuario');
+    const formData = new FormData();
+
+    if (data.nombre_usuario)
+      formData.append('nombre_usuario', data.nombre_usuario);
+    if (data.nombre) formData.append('nombre', data.nombre);
+    if (data.apellidos) formData.append('apellidos', data.apellidos);
+    if (data.email) formData.append('email', data.email);
+    if (data.avatar) formData.append('avatar', data.avatar); // debe ser File
+
+    console.log(data);
+    const response = await api.post(
+      `/api/usuarios/update/${idUsuario}`,
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      }
+    );
+
+    return response.data;
+  } catch (e) {
+    console.error('Error updating user:', e);
+    throw e;
+  }
+}
+
+export async function changePassword(data: any) {
+  try {
+    console.log(data);
+    const response = await api.post(`/api/usuarios/changePassword`, data);
+
+    return response.data;
+  } catch (e) {
+    console.error('Error updating password:', e);
+    throw e;
   }
 }

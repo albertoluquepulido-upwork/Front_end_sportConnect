@@ -4,8 +4,8 @@ import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
 
 export const metadata = {
-  title: 'Tu sitio',
-  description: 'Descripción del sitio',
+  title: 'Sport Connect',
+  description: 'Sport Connect is a social network for sport enthusiasts.',
 };
 
 export default function RootLayout({
@@ -14,12 +14,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es">
-      <body className="flex min-h-screen flex-col">
-        <Header />
-        <main className="relative z-10 flex-grow">{children}</main>
-        <Footer />
-      </body>
-    </html>
+    <>
+      <Header />
+      <main className="relative z-10 flex-grow">{children}</main>
+      <Footer />
+    </>
   );
 }

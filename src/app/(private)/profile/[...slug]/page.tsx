@@ -13,7 +13,7 @@ import {
 } from '@/lib/profile';
 import { getWorkoutsByUserId } from '@/lib/WorkoutRequests';
 
-import { useRouter } from 'next/navigation';
+import { notFound, redirect, useRouter } from 'next/navigation';
 import { useParams } from 'next/navigation';
 
 import { ChartRadarGridCircle } from '@/components/charts/chart1';
@@ -23,6 +23,9 @@ import { withAuth } from '@/components/auth/withAuth';
 
 import { GetResponseUsuario, SetType } from '@/types/Types';
 import axios from 'axios';
+import { toast } from 'sonner';
+import Image from 'next/image';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const muscleGroups = {
   arms: ['biceps', 'triceps', 'forearms'],
@@ -102,9 +105,23 @@ function Profile() {
     try {
       if (!seguido) {
         await follow(id);
+        toast.success('Followed succesfully', {
+          description: new Date().toLocaleString(),
+          action: {
+            label: 'Close',
+            onClick: () => console.log('Closed'),
+          },
+        });
         return true;
       } else {
         await unFollow(id);
+        toast.success('Unfollowed succesfully', {
+          description: new Date().toLocaleString(),
+          action: {
+            label: 'Close',
+            onClick: () => console.log('Closed'),
+          },
+        });
         return false;
       }
     } catch (error) {
@@ -116,17 +133,14 @@ function Profile() {
     const fetchUsuario = async () => {
       setLoading(true);
       try {
-        setUsuario(await getProfile(searchParams.slug));
+        const usuarioResponse = await getProfile(searchParams.slug);
+
+        setUsuario(usuarioResponse);
         setFollowers(await getFollowers(searchParams.slug));
         setFollowed(await getFollowed(searchParams.slug));
         setWorkouts(await getWorkoutsByUserId(searchParams.slug));
         setSeguido(await checkSeguido(searchParams.slug));
       } catch (error) {
-        if (axios.isAxiosError(error)) {
-          if (error.status === 403) {
-            router.replace('/login?error=Please verify your email address');
-          }
-        }
         console.log('Error while fetching user profile:', error);
       } finally {
         setLoading(false);
@@ -233,6 +247,11 @@ function Profile() {
         <span className="loading loading-spinner loading-xl"></span>
       </div>
     );
+  } else {
+    //@ts-ignore
+    if (usuario === 404) {
+      redirect('/not-found');
+    }
   }
 
   // @ts-ignore
@@ -240,25 +259,24 @@ function Profile() {
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
       <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-5 xl:gap-10">
         <section className="flex w-full flex-col items-center gap-10 rounded-xl border-[0.00001vh] border-gray-300 bg-white p-5 xl:flex-row">
-          <section className="flex w-full flex-row items-center justify-start gap-4 xl:gap-10">
+          <section className="tablet:flex-row flex w-full flex-col items-center justify-start gap-4 xl:gap-10">
             <section className="avatar">
-              <div className="ring-primary-400 ring-offset-base-100 w-14 rounded-full ring-2 ring-offset-2 xl:w-24">
-                <img
-                  src={
-                    //@ts-ignore
-                    usuario.data.avatar
-                  }
+              <Avatar className="border-primary-400 h-10 w-10 rounded-full border-2 xl:h-20 xl:w-20">
+                <AvatarImage
+                  src={usuario?.data?.avatar}
+                  alt={usuario?.data?.nombre_usuario}
                 />
-              </div>
+                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+              </Avatar>
             </section>
             <h1 className="text-lg font-bold xl:text-2xl">
               {
-                //@ts-expect-error
+                //@ts-ignore
                 usuario.data.nombre_usuario
               }
             </h1>
             {
-              //@ts-expect-error
+              //@ts-ignore
               usuario.data.propietario === false ? (
                 <button
                   className="btn btn-neutral btn-dash justify-self-end"
@@ -274,20 +292,20 @@ function Profile() {
               )
             }
           </section>
-          <section className="flex w-full flex-row items-center justify-between gap-4">
+          <section className="flex w-full flex-row items-center justify-between gap-2">
             <section className="flex flex-col items-center justify-center gap-2">
-              <h1 className="text-lg font-bold">Workouts</h1>
-              <p>{workouts.data.length}</p>
+              <h1 className="text-xs font-bold xl:text-xl">Workouts</h1>
+              <p className="text-xs xl:text-lg">{workouts.data.length}</p>
             </section>
 
             <section className="flex flex-col items-center justify-center gap-2">
-              <h1 className="text-lg font-bold">Followers</h1>
-              <p>{followers}</p>
+              <h1 className="text-xs font-bold xl:text-lg">Followers</h1>
+              <p className="text-xs xl:text-lg">{followers}</p>
             </section>
 
             <section className="flex flex-col items-center justify-center gap-2">
-              <h1 className="text-lg font-bold">Followed</h1>
-              <p>{followed}</p>
+              <h1 className="text-xs font-bold xl:text-lg">Followed</h1>
+              <p className="text-xs xl:text-lg">{followed}</p>
             </section>
           </section>
         </section>

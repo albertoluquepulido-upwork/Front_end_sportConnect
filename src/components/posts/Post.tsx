@@ -4,6 +4,8 @@ import { PostType } from '@/types/Types';
 import { useRouter } from 'next/navigation';
 import { getProfile } from '@/lib/profile';
 import { getLikes, createLike } from '@/lib/posts';
+import Image from 'next/image';
+import { Separator } from '@/components/ui/separator';
 
 const Post: React.FC<PostType> = ({
   id,
@@ -95,17 +97,20 @@ const Post: React.FC<PostType> = ({
   };
 
   return (
-    <div className="w-full border border-gray-400 bg-white p-4 shadow-sm">
+    <div className="w-full rounded-xl border-[0.00001vh] border-gray-300 bg-white p-4 shadow-sm">
       {/* Header */}
       <div
         className="mb-2 flex cursor-pointer items-center gap-4"
         onClick={() => router.push(`/profile/${usuario.data.id}`)}
         aria-label={`Ir al perfil del usuario ${id_usuario}`}
       >
-        <img
-          src={`${usuario.data.avatar}`}
+        <Image
+          src={`${usuario.data.avatar || '/icons/logos/profile.svg'}`}
           alt={`Usuario ${id_usuario}`}
           className="h-10 w-10 rounded-full object-cover"
+          width={100}
+          height={100}
+          priority={true}
         />
         <div>
           <p className="font-semibold">{usuario.data.nombre_usuario}</p>
@@ -118,16 +123,19 @@ const Post: React.FC<PostType> = ({
         <h3 className="text-md mb-1 font-bold">{titulo}</h3>
         <p className="mb-2 text-sm text-gray-800">{texto}</p>
         {imagen && (
-          <img
+          <Image
             src={imagen}
-            alt="Imagen del post"
-            className="mt-2 max-h-[300px] w-full rounded-md object-cover"
+            width={2000}
+            height={400}
+            alt="Cloudinary Image"
+            quality={100}
           />
         )}
       </div>
+      <Separator className="mt-4 mb-4" />
 
       {/* Footer Actions */}
-      <div className="flex items-center justify-around border-t pt-2 text-gray-700">
+      <div className="flex items-center justify-around p-4 pt-2 text-gray-700">
         <button
           onClick={handleLike}
           disabled={isLiking}
