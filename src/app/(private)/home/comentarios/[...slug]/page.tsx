@@ -4,7 +4,7 @@ import React, { Suspense, useEffect, useState } from 'react';
 import { PostType } from '@/types/Types';
 import Comentario from '@/components/posts/Comentario';
 import { getComments } from '@/lib/comments';
-import { useParams } from 'next/navigation';
+import { redirect, useParams } from 'next/navigation';
 import { getPostById } from '@/lib/posts';
 import PostComentado from '@/components/posts/PostComentado';
 import PostSkeletonList from '@/components/posts/PostSkeletonList';
@@ -46,7 +46,7 @@ export default function Comments() {
   useEffect(() => {
     fetchComments();
     fetchPost();
-  }, [params.slug]);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,6 +63,22 @@ export default function Comments() {
       setComentarios((prev) => [...prev, response.data]);
     }
   };
+
+  if (loading) {
+    return (
+      <div
+        id="main_landing"
+        className="flex h-full min-h-screen w-full flex-col items-center justify-center"
+      >
+        <span className="loading loading-spinner loading-xl"></span>
+      </div>
+    );
+  } else {
+    if (!post) {
+      redirect('/not-found');
+      return;
+    }
+  }
 
   return (
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">

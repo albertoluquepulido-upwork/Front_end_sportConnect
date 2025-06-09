@@ -114,7 +114,7 @@ const Post: React.FC<PostType> = ({
         />
         <div>
           <p className="font-semibold">{usuario.data.nombre_usuario}</p>
-          <p className="text-accent-foreground/60 text-sm">{formattedDate}</p>
+          <p className="text-muted-foreground text-sm">{formattedDate}</p>
         </div>
       </div>
 

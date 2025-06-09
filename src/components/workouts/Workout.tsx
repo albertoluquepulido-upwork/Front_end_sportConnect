@@ -41,7 +41,7 @@ const Workout = ({ nombre, descripcion, ejercicios, created_at }: any) => {
     <section className="bg-card border-b-border text-card-foreground flex flex-col gap-5 rounded-xl border-2 p-4 shadow">
       <div className="flex w-full flex-row items-center justify-between gap-4">
         <h3 className="text-sm font-bold xl:text-[17pt]">{nombre}</h3>
-        <p className="text-accent text-[6pt] xl:text-[9pt]">
+        <p className="text-muted-foreground text-[6pt] xl:text-[9pt]">
           {formatDate(created_at)}
         </p>
       </div>

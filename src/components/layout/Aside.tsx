@@ -65,7 +65,7 @@ export default function Aside() {
   }, [idUsuario, width, theme]);
 
   return (
-    <aside className="tablet:w-20 laptop:w-60 laptop:px-4 bg-sidebar border-b-sidebar-border fixed flex h-full w-15 flex-col justify-between gap-10 border p-1 py-6 lg:py-10">
+    <aside className="tablet:w-20 laptop:w-60 laptop:px-4 bg-sidebar border-b-sidebar-border fixed flex h-full w-15 flex-col justify-between gap-10 border p-1 py-6 shadow-inner lg:py-10">
       <nav className="text-sidebar-foreground flex flex-col items-center gap-10 xl:items-baseline">
         <Link href="/home" className="mb-5 flex justify-center">
           <Image
@@ -110,7 +110,7 @@ export default function Aside() {
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild className="text-sidebar-foreground">
-          <div className="data-[state=open]:bg-sidebar-primary data-[state=open]:text-sidebar-primary-foreground flex flex-row items-center justify-center gap-2 px-1 py-1.5 text-left text-sm data-[state=open]:rounded-lg">
+          <div className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground flex flex-row items-center justify-center gap-2 px-1 py-1.5 text-left text-sm data-[state=open]:rounded-lg">
             <Avatar className="h-8 w-8 rounded-lg">
               <AvatarImage src={avatar} alt={nombreUsuario || 'User'} />
               <AvatarFallback className="rounded-lg">CN</AvatarFallback>
