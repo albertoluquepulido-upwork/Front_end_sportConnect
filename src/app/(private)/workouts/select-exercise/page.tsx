@@ -12,6 +12,7 @@ import {
 import Exercise from '@/components/workouts/Exercise';
 import useWorkoutStore from '@/stores/useWorkoutStore';
 import { withAuth } from '@/components/auth/withAuth';
+import { ArrowLeft } from 'lucide-react';
 
 function SelectExercise() {
   const router = useRouter();
@@ -149,12 +150,7 @@ function SelectExercise() {
       <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-15 xl:gap-10">
         <section className="flex w-full flex-row items-center justify-between gap-5">
           <div className="flex flex-row items-center gap-4">
-            <img
-              src="/icons/back-arrow.svg"
-              alt="flecha-atras"
-              className="h-8 w-8 hover:cursor-pointer xl:h-10 xl:w-10"
-              onClick={() => router.back()}
-            />
+            <ArrowLeft onClick={() => router.back()} />
             <h1 className="font-inter text-[15pt] font-bold xl:text-[21pt]">
               Select Exercises
             </h1>

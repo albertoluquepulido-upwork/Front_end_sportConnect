@@ -6,6 +6,9 @@ import WorkoutExercise from '@/components/workouts/WorkoutExercise';
 import { createNewWorkout } from '@/lib/WorkoutRequests';
 import { withAuth } from '@/components/auth/withAuth';
 import { toast } from 'sonner';
+import { ArrowLeft, Dumbbell } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 function create_new_workout() {
   const router = useRouter();
@@ -28,10 +31,7 @@ function create_new_workout() {
       <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-15 xl:gap-10">
         <section className="tablet:flex-row tablet:items-center flex w-full flex-col items-start justify-between gap-5">
           <div className="flex flex-row items-center gap-4">
-            <img
-              src="/icons/back-arrow.svg"
-              alt="flecha-atras"
-              className="h-7 w-7 hover:cursor-pointer xl:h-10 xl:w-10"
+            <ArrowLeft
               onClick={() => {
                 router.push('/workouts');
                 limpiarStore();
@@ -41,8 +41,9 @@ function create_new_workout() {
               Workouts
             </h1>
           </div>
-          <button
-            className="btn btn-neutral btn-dash hover:cursor-pointer xl:w-1/8 xl:text-[12pt]"
+          <Button
+            variant="secondary"
+            className="hover:cursor-pointer xl:w-1/8 xl:text-[12pt]"
             onClick={async () => {
               const data = {
                 nombre: name,
@@ -68,17 +69,16 @@ function create_new_workout() {
             }}
           >
             Create Workout
-          </button>
+          </Button>
         </section>
         <section className="flex w-full flex-col items-start justify-start gap-5 xl:gap-5">
           <label htmlFor="name" className="label-crear-entrenamiento">
             Workout name
           </label>
-          <input
+          <Input
             type="text"
             id="name"
             placeholder="Workout name"
-            className="input-crear-entrenamiento"
             value={name !== '' ? name : ''}
             onChange={(e) => setName(e.target.value)}
           />
@@ -86,22 +86,17 @@ function create_new_workout() {
           <label htmlFor="description" className="label-crear-entrenamiento">
             Workout description
           </label>
-          <input
+          <Input
             type="text"
             id="description"
             placeholder="Workout description"
-            className="input-crear-entrenamiento"
             value={description !== '' ? description : ''}
             onChange={(e) => setDescription(e.target.value)}
           />
         </section>
         {ejercicios.length === 0 ? (
           <section className="fondo-entrenamientos">
-            <img
-              src="/icons/logos/dumbbell.svg"
-              alt="Logo"
-              className="xl:h-15 xl:w-15"
-            />
+            <Dumbbell className="xl:h-10 xl:w-10" />
             <h3 className="font-semibold xl:text-[17pt]">Start now</h3>
             <p className="text-xs text-gray-400 xl:text-[12pt]">
               You haven't added an exercise
@@ -119,12 +114,13 @@ function create_new_workout() {
             />
           ))
         )}
-        <button
-          className="btn btn-neutral btn-dash w-full text-xs xl:text-[12pt]"
+        <Button
+          variant="secondary"
+          className="w-full text-xs xl:text-[12pt]"
           onClick={() => router.push('/workouts/select-exercise')}
         >
           Add new exercise
-        </button>
+        </Button>
       </div>
     </div>
   );

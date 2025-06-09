@@ -2,7 +2,7 @@ const exercise = ({ name, primaryMuscle, instructions, images }: any) => {
   const ruta = `/images/exercises/${images[0]}`;
 
   return (
-    <section className="fondo-entrenamientos flex-start hover: w-full flex-row gap-4 p-4 shadow-md transition-all duration-300 hover:my-10 hover:cursor-pointer hover:bg-gray-100">
+    <section className="fondo-entrenamientos flex-start hover: hover:bg-accent w-full flex-row gap-4 p-4 shadow-md transition-all duration-300 hover:my-10 hover:cursor-pointer">
       <img
         src={ruta}
         alt="Imagen del ejercicio"

@@ -1,9 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 const Header = () => {
   return (
-    <header className="laptop:h-[143] bg-secondary-300 text-primary-500 z-40 flex h-[72] w-full items-center justify-around p-4">
+    <header className="laptop:h-[143] bg-sidebar text-sidebar-foreground z-40 flex h-[72] w-full items-center justify-around p-4">
       <div className="tablet:mx-20 laptop:mx-60 mx-4 flex w-full flex-row items-center justify-between">
         <Link href="/">
           <img
@@ -19,7 +20,7 @@ const Header = () => {
             </p>
           </Link>
           <Link href="/signUp1" className="tablet:inline-block hidden">
-            <button className="btn btn-neutral btn-dash">Sign Up</button>
+            <Button>Sign Up</Button>
           </Link>
         </div>
       </div>

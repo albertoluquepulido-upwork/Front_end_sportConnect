@@ -21,8 +21,13 @@ import {
   ChevronsUpDown,
   LogOut,
   HomeIcon,
+  SettingsIcon,
+  UserIcon,
+  DumbbellIcon,
 } from 'lucide-react';
 import { logout } from '@/lib/auth';
+import { useTheme } from 'next-themes';
+import { ModeToggle } from '@/components/common/ModeToggle';
 
 export default function Aside() {
   const width = useWindowWidth();
@@ -30,6 +35,7 @@ export default function Aside() {
   const [logoSrc, setLogoSrc] = useState<string>('/icons/logos/sin_fondo.svg');
   const [nombreUsuario, setNombreUsuario] = useState<string>();
   const [avatar, setAvatar] = useState<string>('icons/logos/avatar.svg');
+  const { theme } = useTheme();
 
   useEffect(() => {
     const storedId = localStorage.getItem('idUsuario');
@@ -49,14 +55,18 @@ export default function Aside() {
 
     setLogoSrc(
       width >= 1280
-        ? '/icons/logos/sin_fondo.svg'
-        : '/icons/logos/logotipo-header2.svg'
+        ? theme === 'light'
+          ? '/icons/logos/sin_fondo.svg'
+          : '/icons/logos/sin-fondo-blanco.svg'
+        : theme === 'light'
+          ? '/icons/logos/logotipo-header2.svg'
+          : '/icons/logos/blanco.svg'
     );
-  }, [idUsuario, width]);
+  }, [idUsuario, width, theme]);
 
   return (
-    <aside className="tablet:w-20 laptop:w-60 laptop:px-4 bg-secondary-300 fixed flex h-full w-15 flex-col justify-between gap-10 p-1 py-6 lg:py-10">
-      <nav className="flex flex-col items-center gap-10 xl:items-baseline">
+    <aside className="tablet:w-20 laptop:w-60 laptop:px-4 bg-sidebar border-b-sidebar-border fixed flex h-full w-15 flex-col justify-between gap-10 border p-1 py-6 lg:py-10">
+      <nav className="text-sidebar-foreground flex flex-col items-center gap-10 xl:items-baseline">
         <Link href="/home" className="mb-5 flex justify-center">
           <Image
             src={logoSrc}
@@ -76,42 +86,31 @@ export default function Aside() {
         </Link>
 
         <Link href="/workouts" className="elementos-aside">
-          <img
-            src="/icons/logos/dumbbell.svg"
-            alt="Logo"
-            className="tablet:w-6 laptop:w-8 h-auto w-5"
-          />
+          <DumbbellIcon />
           <span className="font-inter text-primary-700 laptop:inline hidden">
             Workouts
           </span>
         </Link>
 
         <Link href={`/profile/${idUsuario}`} className="elementos-aside">
-          <img
-            src="/icons/logos/profile.svg"
-            alt="Logo"
-            className="tablet:w-6 laptop:w-8 h-auto w-5"
-          />
+          <UserIcon />
           <span className="font-inter text-primary-700 laptop:inline hidden">
             Profile
           </span>
         </Link>
 
         <Link href="/settings" className="elementos-aside">
-          <img
-            src="/icons/logos/configuration.svg"
-            alt="Logo"
-            className="tablet:w-6 laptop:w-8 h-auto w-5"
-          />
+          <SettingsIcon />
           <span className="font-inter text-primary-700 laptop:inline hidden">
             Settings
           </span>
         </Link>
+        <ModeToggle />
       </nav>
 
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <div className="data-[state=open]:bg-secondary-200 data-[state=open]:text-sidebar-accent-foreground flex flex-row items-center justify-center gap-2 px-1 py-1.5 text-left text-sm data-[state=open]:rounded-lg">
+        <DropdownMenuTrigger asChild className="text-sidebar-foreground">
+          <div className="data-[state=open]:bg-sidebar-primary data-[state=open]:text-sidebar-primary-foreground flex flex-row items-center justify-center gap-2 px-1 py-1.5 text-left text-sm data-[state=open]:rounded-lg">
             <Avatar className="h-8 w-8 rounded-lg">
               <AvatarImage src={avatar} alt={nombreUsuario || 'User'} />
               <AvatarFallback className="rounded-lg">CN</AvatarFallback>

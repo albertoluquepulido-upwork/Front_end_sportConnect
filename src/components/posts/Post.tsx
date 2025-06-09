@@ -97,7 +97,7 @@ const Post: React.FC<PostType> = ({
   };
 
   return (
-    <div className="w-full rounded-xl border-[0.00001vh] border-gray-300 bg-white p-4 shadow-sm">
+    <div className="border-b-border bg-card text text-card-foreground w-full rounded-xl border-[0.00001vh] p-4 shadow-sm">
       {/* Header */}
       <div
         className="mb-2 flex cursor-pointer items-center gap-4"
@@ -114,14 +114,14 @@ const Post: React.FC<PostType> = ({
         />
         <div>
           <p className="font-semibold">{usuario.data.nombre_usuario}</p>
-          <p className="text-sm text-gray-500">{formattedDate}</p>
+          <p className="text-accent-foreground/60 text-sm">{formattedDate}</p>
         </div>
       </div>
 
       {/* Body */}
       <div className="mb-4">
         <h3 className="text-md mb-1 font-bold">{titulo}</h3>
-        <p className="mb-2 text-sm text-gray-800">{texto}</p>
+        <p className="mb-2 text-sm">{texto}</p>
         {imagen && (
           <Image
             src={imagen}
@@ -135,7 +135,7 @@ const Post: React.FC<PostType> = ({
       <Separator className="mt-4 mb-4" />
 
       {/* Footer Actions */}
-      <div className="flex items-center justify-around p-4 pt-2 text-gray-700">
+      <div className="flex items-center justify-around p-4 pt-2">
         <button
           onClick={handleLike}
           disabled={isLiking}

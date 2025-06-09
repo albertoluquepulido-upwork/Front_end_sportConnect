@@ -22,9 +22,9 @@ import { ChartLineDots } from '@/components/charts/chart3';
 import { withAuth } from '@/components/auth/withAuth';
 
 import { GetResponseUsuario, SetType } from '@/types/Types';
-import axios from 'axios';
 import { toast } from 'sonner';
-import Image from 'next/image';
+import { ChartColumnBig, DumbbellIcon } from 'lucide-react';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const muscleGroups = {
@@ -258,10 +258,10 @@ function Profile() {
   return (
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
       <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-5 xl:gap-10">
-        <section className="flex w-full flex-col items-center gap-10 rounded-xl border-[0.00001vh] border-gray-300 bg-white p-5 xl:flex-row">
+        <section className="border-b-border bg-card text-card-foreground flex w-full flex-col items-center gap-10 rounded-xl border-[0.00001vh] p-5 xl:flex-row">
           <section className="tablet:flex-row flex w-full flex-col items-center justify-start gap-4 xl:gap-10">
             <section className="avatar">
-              <Avatar className="border-primary-400 h-10 w-10 rounded-full border-2 xl:h-20 xl:w-20">
+              <Avatar className="border-card-foreground h-10 w-10 rounded-full border-2 xl:h-20 xl:w-20">
                 <AvatarImage
                   src={usuario?.data?.avatar}
                   alt={usuario?.data?.nombre_usuario}
@@ -332,11 +332,7 @@ function Profile() {
             <section className="flex w-full flex-col gap-10">
               {workouts.data.length === 0 ? (
                 <section className="fondo-entrenamientos">
-                  <img
-                    src="/icons/chart.svg"
-                    alt="Logo"
-                    className="h-5 w-5 xl:h-12 xl:w-12"
-                  />
+                  <ChartColumnBig className="h-12 w-12 xl:h-16 xl:w-16"></ChartColumnBig>
                   <h3 className="font-semibold xl:text-[17pt]">
                     There is no charts available!
                   </h3>
@@ -345,7 +341,7 @@ function Profile() {
                   </p>
                 </section>
               ) : (
-                <section className="flex w-full flex-col items-center justify-center gap-5 rounded-xl border-[0.00001vh] border-gray-300 bg-white p-5 xl:gap-10">
+                <section className="flex w-full flex-col items-center justify-center gap-5 rounded-xl xl:gap-10">
                   <section className="flex w-full flex-col items-center justify-center gap-5 xl:flex-row">
                     <ChartRadarGridCircle
                       data={dataChart1}
@@ -360,11 +356,7 @@ function Profile() {
                 //@ts-ignore
                 workouts.data.length === 0 ? (
                   <section className="fondo-entrenamientos">
-                    <img
-                      src="/icons/logos/dumbbell.svg"
-                      alt="Logo"
-                      className="xl:h-15 xl:w-15"
-                    />
+                    <DumbbellIcon className="h-12 w-12 xl:h-16 xl:w-16"></DumbbellIcon>
                     <h3 className="font-semibold xl:text-[17pt]">Bad news!</h3>
                     <p className="text-xs text-gray-400 xl:text-[12pt]">
                       This user hasn't created a workout yet!

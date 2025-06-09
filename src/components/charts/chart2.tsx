@@ -24,27 +24,27 @@ export const description = 'A donut chart with text';
 const chartConfig = {
   arms: {
     label: 'arms',
-    color: 'red', // O usa un color directo como 'red'
+    color: 'var(--chart-1)', // O usa un color directo como 'red'
   },
   chest: {
     label: 'chest',
-    color: 'orange', // Cambiado de '--color-orange-300'
+    color: 'var(--chart-2)', // Cambiado de '--color-orange-300'
   },
   legs: {
     label: 'legs',
-    color: 'lightblue',
+    color: 'var(--chart-3)',
   },
   shoulders: {
     label: 'shoulders',
-    color: 'lightgreen',
+    color: 'var(--chart-4)',
   },
   back: {
     label: 'back',
-    color: 'lightpink', // O mantén 'lightblue'
+    color: 'var(--chart-5)', // O mantén 'lightblue'
   },
   core: {
     label: 'core',
-    color: 'gray', // O mantén 'orange'
+    color: 'var(--chart-6)', // O mantén 'orange'
   },
 } satisfies ChartConfig;
 

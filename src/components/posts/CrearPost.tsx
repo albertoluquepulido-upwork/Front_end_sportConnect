@@ -66,7 +66,7 @@ const CrearPost = () => {
   return (
     <Dialog open={open}>
       <DialogTrigger asChild>
-        <Button variant="sport" onClick={() => setOpen(true)}>
+        <Button variant="default" onClick={() => setOpen(true)}>
           <Clipboard />{' '}
           <span className="tablet:inline-block hidden">New Post</span>
         </Button>

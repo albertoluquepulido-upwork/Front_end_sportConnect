@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import useUserStore from '@/stores/useUserStore';
 import { useRouter } from 'next/navigation';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 
 export default function Page() {
   const [contrasena, setContrasena] = useState('');
@@ -72,40 +74,40 @@ export default function Page() {
             <h2 className="sr-only">Steps</h2>
 
             <div>
-              <p className="text-xs font-medium text-gray-500">1/2 - Step</p>
+              <p className="text-foreground text-xs font-medium">1/2 - Step</p>
 
               <div className="mt-4 overflow-hidden rounded-full bg-gray-200">
-                <div className="bg-primary-400 h-2 w-1/2 rounded-full"></div>
+                <div className="bg-primary/50 h-2 w-1/2 rounded-full"></div>
               </div>
             </div>
           </div>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <fieldset className="flex flex-col gap-4">
-              <legend className="text-3xl font-bold">Register</legend>
+              <legend className="mb-5 text-3xl font-bold">Register</legend>
 
-              <label htmlFor="email" className="text-sm font-medium">
+              <Label htmlFor="email" className="text-sm font-medium">
                 Email
-              </label>
-              <input
+              </Label>
+              <Input
                 type="text"
                 id="email"
                 name="email"
                 onChange={(e) => setEmail(e.target.value)}
-                className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${errorEmail ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={`${errorEmail ? 'border-2 border-red-500' : 'border-gray-300'}`}
               />
               {errorEmail && (
                 <div className="text-sm text-red-500">Correo inválido</div>
               )}
 
-              <label htmlFor="contrasena" className="mt-2 text-sm font-medium">
+              <Label htmlFor="contrasena" className="mt-2 text-sm font-medium">
                 Password
-              </label>
-              <input
+              </Label>
+              <Input
                 type="password"
                 id="contrasena"
                 name="contrasena"
                 onChange={(e) => setContrasena(e.target.value)}
-                className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${error || errorContrasena ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={` ${error || errorContrasena ? 'border-2 border-red-500' : 'border-gray-300'}`}
               />
               {errorContrasena && (
                 <div className="text-sm text-red-500">
@@ -114,18 +116,18 @@ export default function Page() {
                 </div>
               )}
 
-              <label
+              <Label
                 htmlFor="confirContrasena"
                 className="mt-2 text-sm font-medium"
               >
                 Confirm password
-              </label>
-              <input
+              </Label>
+              <Input
                 type="password"
                 id="confirContrasena"
                 name="confirContrasena"
                 onChange={(e) => setConfirContrasena(e.target.value)}
-                className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${error ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={` ${error ? 'border-2 border-red-500' : 'border-gray-300'}`}
               />
               {error && (
                 <div className="text-sm text-red-500">
@@ -134,23 +136,20 @@ export default function Page() {
               )}
             </fieldset>
 
-            <input
+            <Input
               type="submit"
               value="Next Step"
-              className="btn btn-neutral btn-dash"
+              className="bg-primary text-primary-foreground"
             />
 
             <div className="mt-4 text-center text-sm">
-              <a href="#" className="text-secondary-400 hover:underline">
+              <a href="#" className="text-primary hover:underline">
                 Forgot Password
               </a>
             </div>
-            <div className="text-center text-sm">
+            <div className="text-foreground text-center text-sm">
               Already have an account?{' '}
-              <Link
-                href="/login"
-                className="text-secondary-400 hover:underline"
-              >
+              <Link href="/login" className="text-primary hover:underline">
                 Log In
               </Link>
             </div>

@@ -5,6 +5,7 @@ import { getWorkoutsByUserId } from '@/lib/WorkoutRequests';
 import Workout from '@/components/workouts/Workout';
 import { useRouter } from 'next/navigation';
 import { withAuth } from '@/components/auth/withAuth';
+import { Button } from '@/components/ui/button';
 
 function Workouts() {
   const [entrenamientos, setEntrenamientos] = useState({ data: [] });
@@ -40,18 +41,19 @@ function Workouts() {
   return (
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
       <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-15 xl:gap-10">
-        <section className="flex w-full flex-col items-start gap-5 rounded-xl border-[0.00001vh] border-gray-300 bg-white p-5 xl:gap-10">
+        <section className="fondo-entrenamientos flex w-full flex-col items-start gap-5 rounded-xl border-[0.00001vh] p-5 xl:gap-10">
           <h1 className="font-inter text-[15pt] font-bold xl:text-[21pt]">
             Workouts
           </h1>
-          <button
-            className="btn btn-neutral btn-dash w-full text-xs xl:text-[12pt]"
+          <Button
+            variant="default"
+            className="w-full text-xs xl:text-[12pt]"
             onClick={() => {
               router.push('/workouts/create-new-workout');
             }}
           >
             Create a new Workout
-          </button>
+          </Button>
         </section>
         {
           //@ts-ignore
