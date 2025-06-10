@@ -42,7 +42,7 @@ const PostComentado: React.FC<PostType> = ({
     }
   }, [id_usuario, id]);
   return (
-    <div className="w-full border-1 border-gray-400 bg-white p-4 shadow-sm">
+    <div className="border-b-border bg-card text-card-foreground w-full border-1 p-4 shadow-sm">
       {/* Header */}
       <div
         className="mb-2 flex cursor-pointer items-center gap-4"
@@ -64,8 +64,10 @@ const PostComentado: React.FC<PostType> = ({
 
       {/* Body */}
       <div className="mb-4">
-        <h3 className="text-md mb-1 font-bold">{titulo}</h3>
-        <p className="mb-2 text-sm text-gray-800">{texto}</p>
+        <h3 className="text-md text-accent-foreground mb-1 font-bold">
+          {titulo}
+        </h3>
+        <p className="mb-2 text-sm">{texto}</p>
         {imagen && (
           <Image
             src={imagen}

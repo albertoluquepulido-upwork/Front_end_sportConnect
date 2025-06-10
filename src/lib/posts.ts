@@ -1,5 +1,6 @@
 import { api } from '@/lib/utils';
 import FormData from 'form-data';
+import { ParamValue } from 'next/dist/server/request/params';
 
 export const posts = async (nposts: number) => {
   try {
@@ -44,13 +45,13 @@ export const getPostById = async (id: number | string) => {
     const response = await api.get(`/api/posts/${id}`);
 
     if (response.status !== 200) {
-      throw new Error('Post not found');
+      return 404;
     }
 
     return response.data;
-  } catch (error) {
-    console.error('Error fetching post by ID:', error);
-    throw error;
+  } catch (error: any) {
+    console.warn('Error fetching post by ID:', error);
+    return 404;
   }
 };
 
@@ -106,6 +107,37 @@ export const createNewComment = async (text: string, id_post: string) => {
     return response.data;
   } catch (error) {
     console.error('Error fetching likes:', error);
+    throw error;
+  }
+};
+
+export const getUserPosts = async (userId: ParamValue) => {
+  try {
+    console.log(userId);
+    const response = await api.get(`/api/posts/usuario/${userId}`);
+
+    if (response.status !== 200) {
+      throw new Error('Posts get failed');
+    }
+
+    return response.data.data;
+  } catch (error) {
+    console.warn('Error get user posts:', error);
+    throw error;
+  }
+};
+
+export const deletePost = async (id: string | undefined) => {
+  try {
+    const response = await api.delete(`/api/posts/${id}`);
+
+    if (response.status !== 200) {
+      throw new Error('Post delete failed');
+    }
+
+    return response.data;
+  } catch (error) {
+    console.warn('Error deleting post:', error);
     throw error;
   }
 };

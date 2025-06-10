@@ -1,10 +1,13 @@
 import useWorkoutStore from '@/stores/useWorkoutStore';
 import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Trash } from 'lucide-react';
+import { deleteWorkout } from '@/lib/WorkoutRequests';
+import { useState, useEffect } from 'react';
 
 const formatDate = (created_at: string) => {
   const date = new Date(created_at);
 
-  // Array de meses en español en minúsculas
   const months = [
     'ene',
     'feb',
@@ -29,24 +32,47 @@ const formatDate = (created_at: string) => {
   return `${day} ${month} ${year}, ${hours}:${minutes}`;
 };
 
-const Workout = ({ nombre, descripcion, ejercicios, created_at }: any) => {
+const Workout = ({
+  id,
+  nombre,
+  descripcion,
+  ejercicios,
+  created_at,
+  propietario,
+}: any) => {
   const router = useRouter();
 
   const setName = useWorkoutStore((state) => state.setName);
   const setDescription = useWorkoutStore((state) => state.setDescription);
   const setEjercicios = useWorkoutStore((state) => state.setEjercicios);
 
+  const handleDelete = async () => {
+    await deleteWorkout(id);
+  };
+
   return (
-    <section className="flex flex-col gap-5 rounded-xl border-[0.00001vh] border-gray-300 bg-white p-4">
+    <section className="bg-card border-b-border text-card-foreground flex flex-col gap-5 rounded-xl border-2 p-4 shadow">
       <div className="flex w-full flex-row items-center justify-between gap-4">
         <h3 className="text-sm font-bold xl:text-[17pt]">{nombre}</h3>
-        <p className="text-[6pt] text-gray-400 xl:text-[9pt]">
-          {formatDate(created_at)}
-        </p>
+        <div className="flex flex-row items-center gap-2">
+          <p className="text-muted-foreground tablet:inline-block hidden text-[6pt] xl:text-[9pt]">
+            {formatDate(created_at)}
+          </p>
+          {propietario ? (
+            <Trash
+              color="red"
+              onClick={handleDelete}
+              className="hover:cursor-pointer"
+            />
+          ) : (
+            <></>
+          )}
+        </div>
       </div>
-      <p className="text-[9pt] text-gray-500 xl:text-[12pt]">{descripcion}</p>
-      <button
-        className="btn btn-neutral btn-dash py-2 text-xs hover:cursor-pointer xl:text-[12pt]"
+      <p className="text-[9pt] xl:text-[12pt]">{descripcion}</p>
+      <Button
+        variant="default"
+        className="py-2 text-xs hover:cursor-pointer xl:text-[12pt]"
         onClick={() => {
           setName(nombre);
           setDescription(descripcion);
@@ -56,7 +82,7 @@ const Workout = ({ nombre, descripcion, ejercicios, created_at }: any) => {
         }}
       >
         See Workout
-      </button>
+      </Button>
     </section>
   );
 };

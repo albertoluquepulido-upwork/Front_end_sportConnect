@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Heart, MessageCircle } from 'lucide-react';
+import { Heart, MessageCircle, Trash } from 'lucide-react';
 import { PostType } from '@/types/Types';
 import { useRouter } from 'next/navigation';
 import { getProfile } from '@/lib/profile';
 import { getLikes, createLike } from '@/lib/posts';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
+import { deletePost } from '@/lib/posts';
 
 const Post: React.FC<PostType> = ({
   id,
@@ -14,6 +15,7 @@ const Post: React.FC<PostType> = ({
   imagen,
   id_usuario,
   created_at,
+  propietario,
 }) => {
   const router = useRouter();
   const [like, setLike] = useState(false);
@@ -96,32 +98,47 @@ const Post: React.FC<PostType> = ({
     return numLikes;
   };
 
+  const handleDelete = async () => {
+    await deletePost(id);
+  };
+
   return (
-    <div className="w-full rounded-xl border-[0.00001vh] border-gray-300 bg-white p-4 shadow-sm">
+    <div className="border-b-border bg-card text text-card-foreground w-full rounded-xl border-[0.00001vh] p-4 shadow-sm">
       {/* Header */}
-      <div
-        className="mb-2 flex cursor-pointer items-center gap-4"
+      <header
+        className="mb-2 flex w-full cursor-pointer items-center gap-4"
         onClick={() => router.push(`/profile/${usuario.data.id}`)}
         aria-label={`Ir al perfil del usuario ${id_usuario}`}
       >
-        <Image
-          src={`${usuario.data.avatar || '/icons/logos/profile.svg'}`}
-          alt={`Usuario ${id_usuario}`}
-          className="h-10 w-10 rounded-full object-cover"
-          width={100}
-          height={100}
-          priority={true}
-        />
-        <div>
-          <p className="font-semibold">{usuario.data.nombre_usuario}</p>
-          <p className="text-sm text-gray-500">{formattedDate}</p>
+        <div className="mb-2 flex w-full cursor-pointer items-center gap-4">
+          <Image
+            src={`${usuario.data.avatar || '/icons/logos/profile.svg'}`}
+            alt={`Usuario ${id_usuario}`}
+            className="h-10 w-10 rounded-full object-cover"
+            width={100}
+            height={100}
+            priority={true}
+          />
+          <div>
+            <p className="font-semibold">{usuario.data.nombre_usuario}</p>
+            <p className="text-muted-foreground text-sm">{formattedDate}</p>
+          </div>
         </div>
-      </div>
+        {propietario ? (
+          <Trash
+            color="red"
+            onClick={handleDelete}
+            className="items hover:cursor-pointer"
+          />
+        ) : (
+          <></>
+        )}
+      </header>
 
       {/* Body */}
       <div className="mb-4">
         <h3 className="text-md mb-1 font-bold">{titulo}</h3>
-        <p className="mb-2 text-sm text-gray-800">{texto}</p>
+        <p className="mb-2 text-sm">{texto}</p>
         {imagen && (
           <Image
             src={imagen}
@@ -135,7 +152,7 @@ const Post: React.FC<PostType> = ({
       <Separator className="mt-4 mb-4" />
 
       {/* Footer Actions */}
-      <div className="flex items-center justify-around p-4 pt-2 text-gray-700">
+      <div className="flex items-center justify-around p-4 pt-2">
         <button
           onClick={handleLike}
           disabled={isLiking}

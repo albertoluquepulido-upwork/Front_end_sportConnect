@@ -11,7 +11,6 @@ export default function HeroSection() {
     offset: ['start end', 'end start'],
   });
 
-  // Mayor desplazamiento y efecto fade
   const y = useTransform(scrollYProgress, [0, 1], [0, -100]);
   const opacity = useTransform(scrollYProgress, [0, 0.3, 1], [1, 0.5, 0]);
 

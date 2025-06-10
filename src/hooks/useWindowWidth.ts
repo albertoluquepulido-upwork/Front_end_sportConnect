@@ -9,13 +9,10 @@ export function useWindowWidth() {
       setWindowWidth(window.innerWidth);
     };
 
-    // Ejecutar al montar
     handleResize();
 
-    // Añadir event listener
     window.addEventListener('resize', handleResize);
 
-    // Limpiar al desmontar
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 

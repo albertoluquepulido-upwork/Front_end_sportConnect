@@ -4,6 +4,9 @@ import Link from 'next/link';
 import { login } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import ErrorAlert from '@/components/error/ErrorAlert';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 
 export default function Page() {
   const [email, setEmail] = React.useState('');
@@ -18,35 +21,35 @@ export default function Page() {
       <Suspense>
         <ErrorAlert />
       </Suspense>
-      <div className="tablet:flex-row mt-10 flex w-full flex-col items-center justify-between gap-12 px-4">
-        <section className="w-full max-w-sm lg:max-w-xl">
+      <div className="tablet:flex-row mt-10 flex w-full flex-col items-center justify-between gap-12">
+        <section className="bg-card-background border-b-border text-card-foreground w-full max-w-sm rounded-lg border-[0.0001vh] lg:max-w-xl">
           <form
-            className="flex flex-col gap-4"
+            className="flex h-full flex-col gap-4 rounded-xl p-2 shadow-md xl:p-4"
             onSubmit={(e) => e.preventDefault()}
           >
             <fieldset className="flex flex-col gap-4">
-              <legend className="text-3xl font-bold">Log In</legend>
+              <legend className="mb-10 text-3xl font-bold">Log In</legend>
 
-              <label htmlFor="email" className="text-sm font-medium">
+              <Label htmlFor="email" className="text-sm font-medium">
                 Email
-              </label>
-              <input
+              </Label>
+              <Input
                 type="text"
                 id="email"
                 name="email"
-                className="focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none"
+                className="border-foreground focus:outline-none"
                 onChange={(e) => setEmail(e.target.value)}
               />
 
-              <label htmlFor="contrasena" className="mt-2 text-sm font-medium">
+              <Label htmlFor="contrasena" className="mt-2 text-sm font-medium">
                 Password
-              </label>
-              <input
+              </Label>
+              <Input
                 type="password"
                 id="contrasena"
                 name="contrasena"
                 onChange={(e) => setPassword(e.target.value)}
-                className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${error ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={`border-foreground ${error ? 'border-2 border-red-500' : ''}`}
               />
               {error && (
                 <div className="text-sm text-red-500">
@@ -55,8 +58,8 @@ export default function Page() {
               )}
             </fieldset>
 
-            <button
-              className="btn btn-neutral btn-dash"
+            <Button
+              variant="default"
               onClick={async (e) => {
                 e.preventDefault();
                 const resultado = await login(email, password);
@@ -71,10 +74,10 @@ export default function Page() {
               }}
             >
               Log In
-            </button>
+            </Button>
 
             <div className="mt-4 text-center text-sm">
-              <a href="#" className="text-secondary-400 hover:underline">
+              <a href="#" className="text-accent-foreground hover:underline">
                 Forgot Password
               </a>
             </div>
@@ -82,7 +85,7 @@ export default function Page() {
               You don’t have an Account?{' '}
               <Link
                 href="/signUp1"
-                className="text-secondary-400 hover:underline"
+                className="text-accent-foreground hover:underline"
               >
                 Sign Up
               </Link>

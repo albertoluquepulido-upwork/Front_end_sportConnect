@@ -1,5 +1,7 @@
 import useWorkoutStore from '@/stores/useWorkoutStore';
 import { useState, useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import { Check, Trash } from 'lucide-react';
 
 const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
   const rutaImagen = `/images/exercises/${image}`;
@@ -24,10 +26,8 @@ const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
           />
           <h3 className="text-[10pt] font-bold xl:text-[15pt]">{name}</h3>
         </div>
-        <img
-          src="/icons/trash.svg"
-          alt="Borrar ejercicio"
-          className="hover:cursor-pointer xl:h-8 xl:w-8"
+        <Trash
+          className="hover:cursor-pointer"
           onClick={() => {
             deleteExercise(name);
           }}
@@ -47,8 +47,8 @@ const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
             <tr
               key={index}
               className={
-                'align-middle text-[9pt] font-normal shadow-sm ' +
-                (serie.acabado ? ' bg-green-100' : 'bg-white')
+                'bg-secondary rounded-2xl align-middle text-[9pt] font-normal shadow-sm' +
+                (serie.acabado ? ' bg-success text-success-foreground' : '')
               }
               draggable="true"
               onDragEnd={() => {
@@ -58,7 +58,7 @@ const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
                 setSeries(updatedSeries);
               }}
             >
-              <td className="py-2 xl:text-[12pt]">{`${index + 1}`}</td>
+              <td className="text-secondary-foreground py-2 xl:text-[12pt]">{`${index + 1}`}</td>
               <td className="py-2">
                 <input
                   type="text"
@@ -88,10 +88,8 @@ const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
                 />
               </td>
               <td className="flex justify-center py-2">
-                <img
-                  src="/icons/confirm.svg"
-                  alt="Confirm"
-                  className="hover:cursor-pointer xl:h-8 xl:w-8"
+                <Check
+                  className="hover:cursor-pointer"
                   onClick={() => {
                     const updatedSeries = [...series];
                     updatedSeries[index].acabado =
@@ -105,14 +103,15 @@ const WorkoutExercise = ({ image, name, seriesPorDefecto }: any) => {
         </tbody>
       </table>
 
-      <button
-        className="btn btn-neutral btn-dash w-full py-2 text-xs hover:cursor-pointer xl:text-[12pt]"
+      <Button
+        variant="default"
+        className="w-full py-2 text-xs hover:cursor-pointer xl:text-[12pt]"
         onClick={() => {
           setSeries([...series, { acabado: false, repeticiones: 0, peso: 0 }]);
         }}
       >
         New rep
-      </button>
+      </Button>
     </section>
   );
 };

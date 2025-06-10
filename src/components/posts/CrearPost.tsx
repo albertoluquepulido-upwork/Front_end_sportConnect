@@ -50,7 +50,7 @@ const CrearPost = () => {
           toast.success('Post created successfully', {
             description: new Date().toLocaleString(),
           });
-          setOpen(false); // Close the dialog after successful posts creation
+          setOpen(false);
         } else {
           console.error('Error al crear el post');
           toast.error('Post not created');
@@ -66,7 +66,7 @@ const CrearPost = () => {
   return (
     <Dialog open={open}>
       <DialogTrigger asChild>
-        <Button variant="sport" onClick={() => setOpen(true)}>
+        <Button variant="default" onClick={() => setOpen(true)}>
           <Clipboard />{' '}
           <span className="tablet:inline-block hidden">New Post</span>
         </Button>

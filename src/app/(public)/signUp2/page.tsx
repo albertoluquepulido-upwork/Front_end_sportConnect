@@ -5,6 +5,8 @@ import Link from 'next/link';
 import useUserStore from '@/stores/useUserStore';
 import { registerUser } from '@/lib/auth';
 import { useRouter } from 'next/navigation';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 
 export default function Page() {
   const [userName, setUserName] = useState('');
@@ -52,7 +54,7 @@ export default function Page() {
   return (
     <div
       id="body_login"
-      className="tablet:mx-20 laptop:mx-60 laptop:mb-62 tablet:mb-62 mx-4 mb-90 flex min-h-screen flex-row items-center justify-around rounded-b-xl bg-white p-4 lg:mt-[-100px]"
+      className="tablet:mx-20 laptop:mx-60 laptop:mb-62 tablet:mb-62 mx-4 mb-90 flex min-h-screen flex-row items-center justify-around rounded-b-xl p-4 lg:mt-[-100px]"
     >
       <div className="tablet:flex-row mt-10 flex w-full flex-col items-center justify-between gap-12 px-4">
         <section className="w-full max-w-sm lg:max-w-xl">
@@ -60,68 +62,68 @@ export default function Page() {
             <h2 className="sr-only">Steps</h2>
 
             <div>
-              <p className="text-xs font-medium text-gray-500">2/2 - Step</p>
+              <p className="text-foreground text-xs font-medium">2/2 - Step</p>
 
               <div className="mt-4 overflow-hidden rounded-full bg-gray-200">
-                <div className="bg-primary-400 h-2 w-2/2 rounded-full"></div>
+                <div className="bg-primary/70 h-2 w-2/2 rounded-full"></div>
               </div>
             </div>
           </section>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form
+            onSubmit={handleSubmit}
+            className="text-foreground flex flex-col gap-4"
+          >
             <fieldset className="flex flex-col gap-4">
-              <legend className="text-3xl font-bold">Register</legend>
+              <legend className="mb-4 text-3xl font-bold">Register</legend>
 
-              <label htmlFor="name" className="text-sm font-medium">
+              <Label htmlFor="name" className="text-sm font-medium">
                 Name
-              </label>
-              <input
+              </Label>
+              <Input
                 type="text"
                 id="name"
                 name="name"
                 onChange={(e) => setName(e.target.value)}
-                className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${errorEmail ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={` ${errorEmail ? 'border-2 border-red-500' : 'border-gray-300'}`}
               />
 
-              <label htmlFor="surname" className="mt-2 text-sm font-medium">
+              <Label htmlFor="surname" className="mt-2 text-sm font-medium">
                 Surname
-              </label>
-              <input
+              </Label>
+              <Input
                 type="text"
                 id="surname"
                 name="surname"
                 onChange={(e) => setSurname(e.target.value)}
-                className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${error || errorContrasena ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={` ${error || errorContrasena ? 'border-2 border-red-500' : 'border-gray-300'}`}
               />
 
-              <label htmlFor="username" className="mt-2 text-sm font-medium">
+              <Label htmlFor="username" className="mt-2 text-sm font-medium">
                 Username
-              </label>
-              <input
+              </Label>
+              <Input
                 type="text"
                 id="username"
                 name="username"
                 onChange={(e) => setUserName(e.target.value)}
-                className={`focus:ring-secondary-300 h-10 w-full rounded-md bg-neutral-800 px-3 text-white shadow-sm focus:ring-2 focus:outline-none ${error ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={`${error ? 'border-2 border-red-500' : 'border-gray-300'}`}
               />
             </fieldset>
 
-            <input
+            <Input
               type="submit"
               value="Register"
-              className="bg-secondary-400 mt-4 h-10 w-full rounded-md font-medium text-black transition-all duration-200 hover:bg-yellow-300"
+              className="bg-primary text-primary-foreground"
             />
 
             <div className="mt-4 text-center text-sm">
-              <a href="#" className="text-secondary-400 hover:underline">
+              <a href="#" className="text-primary hover:underline">
                 Forgot Password
               </a>
             </div>
             <div className="text-center text-sm">
               Already have an account?{' '}
-              <Link
-                href="/login"
-                className="text-secondary-400 hover:underline"
-              >
+              <Link href="/login" className="text-primary hover:underline">
                 Log in
               </Link>
             </div>

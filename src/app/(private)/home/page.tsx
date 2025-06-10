@@ -28,7 +28,7 @@ function Home() {
     if (inView) {
       fetchPosts();
     }
-  }, [inView]); // Sin dependencias
+  }, [inView]);
 
   const postList = React.useMemo(() => {
     return posts.map((post, index) => <Post key={index} {...post} />);
@@ -48,7 +48,13 @@ function Home() {
           </div>
         </Suspense>
 
-        <div ref={ref}>loading...</div>
+        <div
+          id="main_landing"
+          className="flex h-full min-h-screen w-full flex-col items-center justify-center"
+          ref={ref}
+        >
+          <span className="loading loading-spinner loading-xl"></span>
+        </div>
       </div>
     </div>
   );

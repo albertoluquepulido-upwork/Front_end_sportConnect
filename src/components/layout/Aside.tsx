@@ -4,6 +4,7 @@ import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import { useWindowWidth } from '@/hooks/useWindowWidth';
 import Image from 'next/image';
+import { Moon, Sun } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,14 +16,16 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
-  BadgeAlert,
-  BadgeCheck,
-  BadgeMinusIcon,
   ChevronsUpDown,
   LogOut,
   HomeIcon,
+  SettingsIcon,
+  UserIcon,
+  DumbbellIcon,
 } from 'lucide-react';
 import { logout } from '@/lib/auth';
+
+import { useTheme } from 'next-themes';
 
 export default function Aside() {
   const width = useWindowWidth();
@@ -30,11 +33,13 @@ export default function Aside() {
   const [logoSrc, setLogoSrc] = useState<string>('/icons/logos/sin_fondo.svg');
   const [nombreUsuario, setNombreUsuario] = useState<string>();
   const [avatar, setAvatar] = useState<string>('icons/logos/avatar.svg');
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const storedId = localStorage.getItem('idUsuario');
     const storedNombreUsuario = localStorage.getItem('nombreUsuario');
     const storedAvatar = localStorage.getItem('avatar');
+
     if (storedId) {
       setIdUsuario(storedId);
     }
@@ -49,14 +54,18 @@ export default function Aside() {
 
     setLogoSrc(
       width >= 1280
-        ? '/icons/logos/sin_fondo.svg'
-        : '/icons/logos/logotipo-header2.svg'
+        ? theme === 'light'
+          ? '/icons/logos/sin_fondo.svg'
+          : '/icons/logos/sin-fondo-blanco.svg'
+        : theme === 'light'
+          ? '/icons/logos/logotipo-header2.svg'
+          : '/icons/logos/blanco.svg'
     );
-  }, [idUsuario, width]);
+  }, [width, theme]);
 
   return (
-    <aside className="tablet:w-20 laptop:w-60 laptop:px-4 bg-secondary-300 fixed flex h-full w-15 flex-col justify-between gap-10 p-1 py-6 lg:py-10">
-      <nav className="flex flex-col items-center gap-10 xl:items-baseline">
+    <aside className="tablet:w-20 bg-sidebar border-b-sidebar-border fixed z-50 flex h-full w-15 flex-col justify-between gap-10 border p-1 py-6 shadow-inner lg:py-10 xl:w-60 xl:px-4">
+      <nav className="text-sidebar-foreground flex flex-col items-center gap-10 xl:items-baseline">
         <Link href="/home" className="mb-5 flex justify-center">
           <Image
             src={logoSrc}
@@ -69,49 +78,37 @@ export default function Aside() {
         </Link>
 
         <Link href="/home" className={'elementos-aside'}>
-          <HomeIcon className="tablet:w-6 laptop:w-8 h-auto w-5" />
-          <span className="font-inter text-primary-700 laptop:inline hidden">
+          <HomeIcon />
+          <span className="font-inter text-primary-700 hidden xl:inline">
             Home
           </span>
         </Link>
 
         <Link href="/workouts" className="elementos-aside">
-          <img
-            src="/icons/logos/dumbbell.svg"
-            alt="Logo"
-            className="tablet:w-6 laptop:w-8 h-auto w-5"
-          />
-          <span className="font-inter text-primary-700 laptop:inline hidden">
+          <DumbbellIcon />
+          <span className="font-inter text-primary-700 hidden xl:inline">
             Workouts
           </span>
         </Link>
 
         <Link href={`/profile/${idUsuario}`} className="elementos-aside">
-          <img
-            src="/icons/logos/profile.svg"
-            alt="Logo"
-            className="tablet:w-6 laptop:w-8 h-auto w-5"
-          />
-          <span className="font-inter text-primary-700 laptop:inline hidden">
+          <UserIcon />
+          <span className="font-inter text-primary-700 hidden xl:inline">
             Profile
           </span>
         </Link>
 
         <Link href="/settings" className="elementos-aside">
-          <img
-            src="/icons/logos/configuration.svg"
-            alt="Logo"
-            className="tablet:w-6 laptop:w-8 h-auto w-5"
-          />
-          <span className="font-inter text-primary-700 laptop:inline hidden">
+          <SettingsIcon />
+          <span className="font-inter text-primary-700 hidden xl:inline">
             Settings
           </span>
         </Link>
       </nav>
 
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <div className="data-[state=open]:bg-secondary-200 data-[state=open]:text-sidebar-accent-foreground flex flex-row items-center justify-center gap-2 px-1 py-1.5 text-left text-sm data-[state=open]:rounded-lg">
+        <DropdownMenuTrigger asChild className="text-sidebar-foreground">
+          <div className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground flex flex-row items-center justify-center gap-2 px-1 py-1.5 text-left text-sm data-[state=open]:rounded-lg">
             <Avatar className="h-8 w-8 rounded-lg">
               <AvatarImage src={avatar} alt={nombreUsuario || 'User'} />
               <AvatarFallback className="rounded-lg">CN</AvatarFallback>
@@ -146,18 +143,18 @@ export default function Aside() {
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
+          <DropdownMenuLabel>
+            <span>Toggle theme</span>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuItem className="bg-green-200 text-green-700">
-              <BadgeCheck color={'green'} />
-              Online
+            <DropdownMenuItem onClick={() => setTheme('light')}>
+              <Sun />
+              Light
             </DropdownMenuItem>
-            <DropdownMenuItem className="text-yellow-500">
-              <BadgeAlert color="orange" />
-              Don't disturb
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <BadgeMinusIcon color="red" />
-              Offline
+            <DropdownMenuItem onClick={() => setTheme('dark')}>
+              <Moon />
+              Dark
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
@@ -165,6 +162,7 @@ export default function Aside() {
             <LogOut />
             Log out
           </DropdownMenuItem>
+          <DropdownMenuGroup></DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
     </aside>

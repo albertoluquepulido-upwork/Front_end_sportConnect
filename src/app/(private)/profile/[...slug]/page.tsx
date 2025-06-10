@@ -21,11 +21,15 @@ import { ChartPieDonutText } from '@/components/charts/chart2';
 import { ChartLineDots } from '@/components/charts/chart3';
 import { withAuth } from '@/components/auth/withAuth';
 
-import { GetResponseUsuario, SetType } from '@/types/Types';
-import axios from 'axios';
+import { GetResponseUsuario, PostType, SetType } from '@/types/Types';
 import { toast } from 'sonner';
-import Image from 'next/image';
+import { ChartColumnBig, DumbbellIcon } from 'lucide-react';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { getUserPosts } from '@/lib/posts';
+import Post from '@/components/posts/Post';
 
 const muscleGroups = {
   arms: ['biceps', 'triceps', 'forearms'],
@@ -66,6 +70,7 @@ function Profile() {
   const [followed, setFollowed] = useState([]);
   const [workouts, setWorkouts] = useState({ data: [] });
   const [seguido, setSeguido] = useState(false);
+  const [posts, setPosts] = useState<PostType[]>([]);
 
   const searchParams = useParams();
 
@@ -140,6 +145,7 @@ function Profile() {
         setFollowed(await getFollowed(searchParams.slug));
         setWorkouts(await getWorkoutsByUserId(searchParams.slug));
         setSeguido(await checkSeguido(searchParams.slug));
+        setPosts(await getUserPosts(searchParams.slug));
       } catch (error) {
         console.log('Error while fetching user profile:', error);
       } finally {
@@ -148,7 +154,7 @@ function Profile() {
     };
 
     fetchUsuario();
-  }, [followers, searchParams.slug, router, seguido]);
+  }, [followers, searchParams.slug, seguido]);
 
   useEffect(() => {
     const groupedReps = {
@@ -254,14 +260,16 @@ function Profile() {
     }
   }
 
+  console.log(posts);
+
   // @ts-ignore
   return (
     <div id="main_landing" className="flex h-full min-h-screen w-full flex-col">
       <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-5 xl:gap-10">
-        <section className="flex w-full flex-col items-center gap-10 rounded-xl border-[0.00001vh] border-gray-300 bg-white p-5 xl:flex-row">
+        <section className="border-b-border bg-card text-card-foreground flex w-full flex-col items-center gap-10 rounded-xl border-[0.00001vh] p-5 xl:flex-row">
           <section className="tablet:flex-row flex w-full flex-col items-center justify-start gap-4 xl:gap-10">
             <section className="avatar">
-              <Avatar className="border-primary-400 h-10 w-10 rounded-full border-2 xl:h-20 xl:w-20">
+              <Avatar className="border-card-foreground h-10 w-10 rounded-full border-2 xl:h-20 xl:w-20">
                 <AvatarImage
                   src={usuario?.data?.avatar}
                   alt={usuario?.data?.nombre_usuario}
@@ -278,15 +286,16 @@ function Profile() {
             {
               //@ts-ignore
               usuario.data.propietario === false ? (
-                <button
-                  className="btn btn-neutral btn-dash justify-self-end"
+                <Button
+                  variant="default"
+                  className="justify-self-end"
                   onClick={() => {
                     //@ts-ignore
                     setSeguido(handleFollow(seguido, usuario.data.id));
                   }}
                 >
                   {seguido ? 'Unfollow' : 'Follow'}
-                </button>
+                </Button>
               ) : (
                 <></>
               )
@@ -332,11 +341,7 @@ function Profile() {
             <section className="flex w-full flex-col gap-10">
               {workouts.data.length === 0 ? (
                 <section className="fondo-entrenamientos">
-                  <img
-                    src="/icons/chart.svg"
-                    alt="Logo"
-                    className="h-5 w-5 xl:h-12 xl:w-12"
-                  />
+                  <ChartColumnBig className="h-12 w-12 xl:h-16 xl:w-16"></ChartColumnBig>
                   <h3 className="font-semibold xl:text-[17pt]">
                     There is no charts available!
                   </h3>
@@ -345,7 +350,7 @@ function Profile() {
                   </p>
                 </section>
               ) : (
-                <section className="flex w-full flex-col items-center justify-center gap-5 rounded-xl border-[0.00001vh] border-gray-300 bg-white p-5 xl:gap-10">
+                <section className="flex w-full flex-col items-center justify-center gap-5 rounded-xl xl:gap-10">
                   <section className="flex w-full flex-col items-center justify-center gap-5 xl:flex-row">
                     <ChartRadarGridCircle
                       data={dataChart1}
@@ -360,37 +365,61 @@ function Profile() {
                 //@ts-ignore
                 workouts.data.length === 0 ? (
                   <section className="fondo-entrenamientos">
-                    <img
-                      src="/icons/logos/dumbbell.svg"
-                      alt="Logo"
-                      className="xl:h-15 xl:w-15"
-                    />
+                    <DumbbellIcon className="h-12 w-12 xl:h-16 xl:w-16"></DumbbellIcon>
                     <h3 className="font-semibold xl:text-[17pt]">Bad news!</h3>
                     <p className="text-xs text-gray-400 xl:text-[12pt]">
                       This user hasn't created a workout yet!
                     </p>
                   </section>
                 ) : (
-                  <section className="fondo-entrenamientos">
-                    <section className="flex w-full flex-col gap-5 xl:gap-10">
-                      <h2 className="items-start text-[12pt] font-bold xl:text-[19pt]">
-                        Your Workouts
-                      </h2>
-                      {workouts.data.map((entrenamiento, index) => (
-                        <Workout
-                          key={index}
-                          //@ts-ignore
-                          nombre={entrenamiento.nombre}
-                          //@ts-ignore
-                          descripcion={entrenamiento.descripcion}
-                          //@ts-ignore
-                          created_at={entrenamiento.created_at}
-                          //@ts-ignore
-                          ejercicios={entrenamiento.ejercicios}
-                        />
-                      ))}
-                    </section>
-                  </section>
+                  <Tabs defaultValue="workout">
+                    <TabsList className="bg-primary/20 border-b-card justify-between">
+                      <TabsTrigger value="workout" className="w-full">
+                        Workouts
+                      </TabsTrigger>
+                      <TabsTrigger value="posts" className="w-full">
+                        Posts
+                      </TabsTrigger>
+                    </TabsList>
+                    <TabsContent
+                      value="workout"
+                      className="fondo-entrenamientos"
+                    >
+                      <section className="flex w-full flex-col gap-5 xl:gap-10">
+                        <h2 className="mt-5 items-start text-[12pt] font-bold xl:text-[19pt]">
+                          {usuario?.data?.nombre_usuario} Workouts
+                        </h2>
+                        {workouts.data.map((entrenamiento, index) => (
+                          <Workout
+                            key={index}
+                            //@ts-ignore
+                            nombre={entrenamiento.nombre}
+                            //@ts-ignore
+                            descripcion={entrenamiento.descripcion}
+                            //@ts-ignore
+                            created_at={entrenamiento.created_at}
+                            //@ts-ignore
+                            ejercicios={entrenamiento.ejercicios}
+                            propietario={usuario?.data?.propietario}
+                          />
+                        ))}
+                      </section>
+                    </TabsContent>
+                    <TabsContent value={'posts'}>
+                      <section className="mt-5 flex w-full flex-col gap-2 xl:gap-5">
+                        <h2 className="items-start text-[12pt] font-bold xl:text-[19pt]">
+                          {usuario?.data?.nombre_usuario} Posts
+                        </h2>
+                        {posts.map((post, index) => (
+                          <Post
+                            key={index}
+                            {...post}
+                            propietario={usuario?.data?.propietario}
+                          />
+                        ))}
+                      </section>
+                    </TabsContent>
+                  </Tabs>
                 )
               }
             </section>

@@ -77,7 +77,7 @@ export async function updateUser(data: any) {
     if (data.nombre) formData.append('nombre', data.nombre);
     if (data.apellidos) formData.append('apellidos', data.apellidos);
     if (data.email) formData.append('email', data.email);
-    if (data.avatar) formData.append('avatar', data.avatar); // debe ser File
+    if (data.avatar) formData.append('avatar', data.avatar);
 
     console.log(data);
     const response = await api.post(

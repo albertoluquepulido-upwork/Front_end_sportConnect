@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import {
   getFilteredExercises,
   getCategories,
@@ -12,6 +12,9 @@ import {
 import Exercise from '@/components/workouts/Exercise';
 import useWorkoutStore from '@/stores/useWorkoutStore';
 import { withAuth } from '@/components/auth/withAuth';
+import { ArrowLeft } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 function SelectExercise() {
   const router = useRouter();
@@ -34,10 +37,20 @@ function SelectExercise() {
     force: '',
   });
 
+  const [searchText, setSearchText] = useState('');
+  const [debouncedSearchText, setDebouncedSearchText] = useState('');
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setDebouncedSearchText(searchText);
+    }, 300);
+
+    return () => clearTimeout(timeout);
+  }, [searchText]);
+
   const ejerciciosWorkout = useWorkoutStore((state) => state.ejercicios);
   const setEjerciciosWorkout = useWorkoutStore((state) => state.setEjercicios);
 
-  // Referencia para el observador de intersección
   const ultimoElementoRef = useRef<IntersectionObserver | null>(null);
   const observadorRef = useCallback(
     (nodo: HTMLElement | null) => {
@@ -79,42 +92,22 @@ function SelectExercise() {
             getForce(),
           ]);
 
-        const categoriesDataFormateado = categoriesData.filter(
-          (category: any) => {
-            if (category !== '' && category !== null) {
-              return category;
-            }
-          }
-        );
-
-        const musclesDataFormateado = musclesData.filter((muscle: any) => {
-          if (muscle !== '' && muscle !== null) {
-            return muscle;
-          }
-        });
-
-        const equipmentDataFormateado = equipmentData.filter(
-          (equipment: any) => {
-            if (equipment !== '' && equipment !== null) {
-              return equipment;
-            }
-          }
-        );
-
-        const forceDataFormateado = forceData.filter((force: any) => {
-          if (force !== '' && force !== null) {
-            return force;
-          }
-        });
-
-        setCategories(categoriesDataFormateado);
-        setMuscles(musclesDataFormateado);
-        setEquipment(equipmentDataFormateado);
-        setForceTypes(forceDataFormateado);
+        setCategories(categoriesData.filter((x: any) => x));
+        setMuscles(musclesData.filter((x: any) => x));
+        setEquipment(equipmentData.filter((x: any) => x));
+        setForceTypes(forceData.filter((x: any) => x));
 
         const ejerciciosData = await getFilteredExercises(selectedFilters);
-        setEjercicios(ejerciciosData.data.data);
-        setHayMas(ejerciciosData.data.data.length > 25);
+        const todosEjercicios = ejerciciosData.data.data;
+
+        const filtrados = todosEjercicios.filter((ejercicio: any) =>
+          ejercicio.name
+            .toLowerCase()
+            .includes(debouncedSearchText.toLowerCase())
+        );
+
+        setEjercicios(filtrados);
+        setHayMas(filtrados.length > 25);
       } catch (error) {
         console.error('Error al cargar datos:', error);
       } finally {
@@ -123,7 +116,7 @@ function SelectExercise() {
     };
 
     cargarDatos();
-  }, [selectedFilters]);
+  }, [selectedFilters, debouncedSearchText]);
 
   const handleFilterChange = (filterType: string, value: string) => {
     setSelectedFilters((prev) => ({
@@ -134,7 +127,14 @@ function SelectExercise() {
   };
 
   if (loading) {
-    return <div>Cargando...</div>;
+    return (
+      <div
+        id="main_landing"
+        className="flex h-full min-h-screen w-full flex-col items-center justify-center"
+      >
+        <span className="loading loading-spinner loading-xl"></span>
+      </div>
+    );
   }
 
   return (
@@ -142,17 +142,28 @@ function SelectExercise() {
       <div className="tablet:mx-10 laptop:mx-20 flex flex-col items-center gap-15 xl:gap-10">
         <section className="flex w-full flex-row items-center justify-between gap-5">
           <div className="flex flex-row items-center gap-4">
-            <img
-              src="/icons/back-arrow.svg"
-              alt="flecha-atras"
-              className="h-8 w-8 hover:cursor-pointer xl:h-10 xl:w-10"
-              onClick={() => router.back()}
-            />
+            <ArrowLeft onClick={() => router.back()} />
             <h1 className="font-inter text-[15pt] font-bold xl:text-[21pt]">
               Select Exercises
             </h1>
           </div>
         </section>
+
+        {/* Search input */}
+        <div className="my-4 flex w-full flex-col items-start gap-4">
+          <Label htmlFor={'search'}>Search by name</Label>
+          <Input
+            type="text"
+            id="search"
+            placeholder="Search exercise by name..."
+            value={searchText}
+            onChange={(e) => {
+              setSearchText(e.target.value);
+              setElementosVisibles(25);
+            }}
+            className="w-full rounded-md border p-2"
+          />
+        </div>
 
         {/* Filtros */}
         <section className="grid w-full grid-cols-2 gap-4 md:grid-cols-4">
@@ -177,7 +188,7 @@ function SelectExercise() {
             <option value="">All the muscles</option>
             {muscles.map((muscle) => (
               <option key={muscle} value={muscle}>
-                {capitalizeFirstLetter(muscle[0])}
+                {muscle}
               </option>
             ))}
           </select>
@@ -235,6 +246,7 @@ function SelectExercise() {
                     ],
                     image: ejercicio.images[0],
                   };
+
                   if (ejerciciosWorkout.length === 0) {
                     setEjerciciosWorkout([ejercicioFormateado]);
                   } else {

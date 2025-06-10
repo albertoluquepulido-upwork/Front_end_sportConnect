@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <div
       id="main_landing"
-      className="laptop:mb-62 tablet:mb-62 mb-90 flex h-full min-h-screen w-full flex-col rounded-b-xl bg-white"
+      className="laptop:mb-62 tablet:mb-62 text-foreground mb-90 flex h-full min-h-screen w-full flex-col rounded-b-xl"
     >
       <HeroSection />
       <div

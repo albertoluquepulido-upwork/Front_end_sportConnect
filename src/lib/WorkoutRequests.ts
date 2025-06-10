@@ -106,3 +106,13 @@ export const createNewWorkout = async (workoutData: any) => {
     throw error;
   }
 };
+
+export const deleteWorkout = async (id: string) => {
+  try {
+    const response = await api.delete(`/api/entrenamientos/${id}`);
+    return response.data;
+  } catch (error) {
+    console.warn('Error deleting workout:', error);
+    throw error;
+  }
+};

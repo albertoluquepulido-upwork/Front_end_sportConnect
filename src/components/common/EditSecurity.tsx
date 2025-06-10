@@ -28,7 +28,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import React from 'react';
-import { changePassword, updateUser } from '@/lib/profile'; // Assuming this is the function to update user data
+import { changePassword, updateUser } from '@/lib/profile';
 
 const FormSchema = z.object({
   old_password: z

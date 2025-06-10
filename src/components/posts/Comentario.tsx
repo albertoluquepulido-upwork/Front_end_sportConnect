@@ -85,7 +85,7 @@ const Comentario = ({ id, texto, id_post, id_usuario, created_at }: any) => {
   };
 
   return (
-    <div className="w-full rounded-md border border-gray-400 bg-white p-4 shadow-sm">
+    <div className="border-b-border bg-card text-card-foreground w-full rounded-md border p-4 shadow-sm">
       {/* Header */}
       <div className="mb-2 flex items-center justify-between gap-4">
         <div className="flex items-center justify-between gap-4">
@@ -96,7 +96,7 @@ const Comentario = ({ id, texto, id_post, id_usuario, created_at }: any) => {
           />
           <div>
             <p className="font-semibold">{usuario.data.nombre_usuario}</p>
-            <p className="tablet:inline-block hidden text-sm text-gray-500">
+            <p className="tablet:inline-block text-primary/55 hidden text-sm">
               {formattedDate}
             </p>
           </div>
@@ -121,7 +121,7 @@ const Comentario = ({ id, texto, id_post, id_usuario, created_at }: any) => {
 
       {/* Body */}
       <div className="mb-4">
-        <p className="text-md mb-2 text-gray-800">{texto}</p>
+        <p className="text-md mb-2">{texto}</p>
       </div>
     </div>
   );

@@ -1,3 +1,5 @@
+import { ParamValue } from 'next/dist/server/request/params';
+
 export type PostType = {
   id?: string;
   titulo?: string;
@@ -5,6 +7,7 @@ export type PostType = {
   imagen?: string;
   id_usuario?: number;
   created_at: string;
+  propietario?: boolean | undefined;
 };
 
 export type ErrorAxios = {

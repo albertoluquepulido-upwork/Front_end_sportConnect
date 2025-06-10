@@ -21,7 +21,7 @@ import {
 const chartConfig = {
   sets: {
     label: 'Sets',
-    color: 'var(--chart-1)',
+    color: 'var(--chart-4)',
   },
 } satisfies ChartConfig;
 
@@ -68,7 +68,7 @@ export function ChartRadarGridCircle({ data }: ChartRadarGridCircleProps) {
             <PolarAngleAxis dataKey="muscle" />
             <Radar
               dataKey="sets"
-              fill="var(--color-primary-400)"
+              fill="var(--chart-4)"
               fillOpacity={0.7}
               dot={{
                 r: 4,
