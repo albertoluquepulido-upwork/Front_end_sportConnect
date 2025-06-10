@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { useTheme } from 'next-themes';
+import ShinyText from '@/components/animations/ShinyText';
 
 const Header = () => {
   const { theme } = useTheme();
@@ -33,7 +34,15 @@ const Header = () => {
             </p>
           </Link>
           <Link href="/signUp1" className="tablet:inline-block hidden">
-            <Button>Sign Up</Button>
+            {/*<Button>Sign Up</Button>*/}
+            <Button>
+              <ShinyText
+                text="Sign Up"
+                disabled={false}
+                speed={1}
+                className="custom-class"
+              />
+            </Button>
           </Link>
         </div>
       </div>

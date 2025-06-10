@@ -16,6 +16,8 @@ import { PostType } from '@/types/Types';
 import { createNewPost } from '@/lib/posts';
 import { toast } from 'sonner';
 import { Clipboard } from 'lucide-react';
+import ShinyText from '@/components/animations/ShinyText';
+import StarBorder from '@/components/animations/StarBorder';
 
 const CrearPost = () => {
   const [title, setTitle] = useState('');
@@ -68,7 +70,12 @@ const CrearPost = () => {
       <DialogTrigger asChild>
         <Button variant="default" onClick={() => setOpen(true)}>
           <Clipboard />{' '}
-          <span className="tablet:inline-block hidden">New Post</span>
+          <ShinyText
+            text="New post"
+            disabled={false}
+            speed={1.5}
+            className="custom-class"
+          />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">

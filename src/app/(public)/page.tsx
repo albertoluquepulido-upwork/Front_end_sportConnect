@@ -1,6 +1,8 @@
 import React from 'react';
 
 import HeroSection from '../../components/ui/HeroSection';
+import ScrollFloat from '@/components/animations/ScrollFloat';
+import ScrambledText from '@/components/animations/ScrambledText';
 
 export default function Home() {
   return (
@@ -18,14 +20,32 @@ export default function Home() {
             <h3 className="w-full text-4xl">
               Log your <span className="text-secondary-400">Workouts</span>
             </h3>
-            <p className=" ">
+            <ScrollFloat
+              animationDuration={5}
+              ease="back.inOut(2)"
+              scrollStart="center bottom+=30%"
+              scrollEnd="bottom bottom-=50%"
+              stagger={0.03}
+            >
               Record your workouts with an intuitive interface that’s more
               powerful than a notebook and designed to stay out of your way.
-            </p>
+            </ScrollFloat>
+            {/*<p className=" ">
+              Record your workouts with an intuitive interface that’s more
+              powerful than a notebook and designed to stay out of your way.
+            </p>*/}
             <ul className="flex flex-col gap-4">
               <li className="flex flex-row gap-4">
                 <img src="/icons/Add_task.svg" alt="add" />
-                Access a vast collection of exercises
+                <ScrambledText
+                  className="scrambled-text-demo"
+                  radius={100}
+                  duration={1.2}
+                  speed={0.5}
+                  scrambleChars={'.:'}
+                >
+                  Access a vast collection of exercises
+                </ScrambledText>
               </li>
               <li className="flex flex-row gap-4">
                 <img src="/icons/Add_task.svg" alt="add" />
