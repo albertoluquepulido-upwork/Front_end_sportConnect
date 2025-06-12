@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState, type ReactElement } from 'react';
 import { gsap } from 'gsap';
 import { useInView } from 'react-intersection-observer';
 
@@ -37,28 +37,19 @@ export default function SplitText({
     threshold,
     rootMargin,
   });
+  const [parsedContent, setParsedContent] = useState<ReactElement[] | null>(
+    null
+  );
 
   useEffect(() => {
-    if (!inView || !containerRef.current) return;
+    if (typeof window === 'undefined') return; // ensure we're on client
 
-    const letters = containerRef.current.querySelectorAll('.split-char');
-
-    gsap.fromTo(letters, from, {
-      ...to,
-      delay: 0,
-      duration,
-      ease,
-      stagger: delay / 1000,
-      onComplete: onLetterAnimationComplete,
-    });
-  }, [inView]);
-
-  const parseText = () => {
     const parser = new DOMParser();
     const doc = parser.parseFromString(`<div>${text}</div>`, 'text/html');
     const spans = doc.body.firstChild?.childNodes;
 
-    let result: JSX.Element[] = [];
+    const result: ReactElement[] = [];
+
     spans?.forEach((node, i) => {
       if (node.nodeType === 1) {
         const innerText = node.textContent ?? '';
@@ -85,8 +76,23 @@ export default function SplitText({
       }
     });
 
-    return result;
-  };
+    setParsedContent(result);
+  }, [text, splitType]);
+
+  useEffect(() => {
+    if (!inView || !containerRef.current) return;
+
+    const letters = containerRef.current.querySelectorAll('.split-char');
+
+    gsap.fromTo(letters, from, {
+      ...to,
+      delay: 0,
+      duration,
+      ease,
+      stagger: delay / 1000,
+      onComplete: onLetterAnimationComplete,
+    });
+  }, [inView]);
 
   return (
     <div
@@ -97,7 +103,7 @@ export default function SplitText({
       className={className}
       style={{ textAlign }}
     >
-      {parseText()}
+      {parsedContent}
     </div>
   );
 }

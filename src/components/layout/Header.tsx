@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { useTheme } from 'next-themes';
 import ShinyText from '@/components/animations/ShinyText';
+import Magnet from '@/components/animations/Magnet';
 
 const Header = () => {
   const { theme } = useTheme();
@@ -35,14 +36,21 @@ const Header = () => {
           </Link>
           <Link href="/signUp1" className="tablet:inline-block hidden">
             {/*<Button>Sign Up</Button>*/}
-            <Button>
-              <ShinyText
-                text="Sign Up"
-                disabled={false}
-                speed={1}
-                className="custom-class"
-              />
-            </Button>
+            <Magnet
+              className="hover:pointer hover:shadow-none"
+              padding={50}
+              disabled={false}
+              magnetStrength={10}
+            >
+              <Button>
+                <ShinyText
+                  text="Sign Up"
+                  disabled={false}
+                  speed={1}
+                  className="custom-class"
+                />
+              </Button>
+            </Magnet>
           </Link>
         </div>
       </div>

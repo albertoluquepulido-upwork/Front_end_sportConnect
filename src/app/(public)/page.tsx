@@ -3,12 +3,14 @@ import React from 'react';
 import HeroSection from '../../components/ui/HeroSection';
 import ScrollFloat from '@/components/animations/ScrollFloat';
 import ScrambledText from '@/components/animations/ScrambledText';
+import Magnet from '@/components/animations/Magnet';
+import FadeContent from '@/components/animations/FadeContent';
 
 export default function Home() {
   return (
     <div
       id="main_landing"
-      className="laptop:mb-62 tablet:mb-62 text-foreground mb-90 flex h-full min-h-screen w-full flex-col rounded-b-xl"
+      className="text-foreground mb-20 flex h-full min-h-screen w-full flex-col rounded-b-xl"
     >
       <HeroSection />
       <div
@@ -36,7 +38,14 @@ export default function Home() {
             </p>*/}
             <ul className="flex flex-col gap-4">
               <li className="flex flex-row gap-4">
-                <img src="/icons/Add_task.svg" alt="add" />
+                <FadeContent
+                  blur={true}
+                  duration={1000}
+                  easing="ease-out"
+                  initialOpacity={0}
+                >
+                  <img src="/icons/Add_task.svg" alt="add" />
+                </FadeContent>
                 <ScrambledText
                   className="scrambled-text-demo"
                   radius={100}
