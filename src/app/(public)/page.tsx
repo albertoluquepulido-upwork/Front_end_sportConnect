@@ -14,7 +14,7 @@ export default function Home() {
         className="tablet:mx-20 laptop:mx-60 mx-4 flex flex-col items-center justify-center"
       >
         <section className="tablet:flex-row tablet:gap-10 mt-50 flex w-full flex-col justify-between gap-6">
-          <article className="flex flex-col gap-9">
+          <article className="tablet:w-1/2 flex w-full flex-col gap-9">
             <h3 className="w-full text-4xl">
               Log your <span className="text-secondary-400">Workouts</span>
             </h3>
@@ -38,18 +38,18 @@ export default function Home() {
             </ul>
           </article>
           <img
-            className="tablet:w-[250] tablet:h-[400] h-[355] w-[466] rounded-xl object-cover object-center lg:h-[350] lg:w-[750] 2xl:w-[1000]"
+            className="lg:w-max-lg tablet:order-1 tablet:w-1/2 order-2 w-full rounded-xl object-cover object-center lg:h-[400] 2xl:h-[350]"
             src="/images/Home/home_2.webp"
             alt="home_4"
           />
         </section>
-        <section className="tablet:flex-row mt-10 flex w-full flex-col justify-between gap-6 lg:mt-20 lg:gap-10">
+        <section className="tablet:flex-row tablet:gap-10 mt-50 flex w-full flex-col justify-between gap-6">
           <img
-            className="tablet:w-[325] tablet:h-[450] lg:w-max-lg tablet:order-1 order-2 h-[255] w-[366] rounded-xl object-cover object-center lg:h-[400] lg:w-[450] 2xl:h-[350] 2xl:w-[777]"
+            className="lg:w-max-lg tablet:order-1 tablet:w-1/2 order-2 w-full rounded-xl object-cover object-center lg:h-[400] 2xl:h-[350]"
             src="/images/Home/home_3.webp"
             alt="home_3"
           />
-          <article className="tablet:order-2 order-1 flex flex-col gap-9">
+          <article className="tablet:order-2 tablet:w-1/2 order-1 flex w-full flex-col gap-9">
             <h3 className="text-4xl">
               <span className="text-secondary-400">Engaging</span> social
               community
@@ -76,7 +76,7 @@ export default function Home() {
         </section>
 
         <section className="tablet:flex-row mt-10 mb-10 flex w-full flex-col justify-between gap-6 lg:mt-20 lg:gap-10">
-          <article className="flex flex-col gap-9">
+          <article className="tablet:w-1/2 flex w-full flex-col gap-9">
             <h3 className="w-full text-4xl">
               Take <span className="text-secondary-400">control</span> of your
               training
@@ -101,7 +101,7 @@ export default function Home() {
             </ul>
           </article>
           <img
-            className="tablet:w-[763] tablet:h-[350] h-[355] w-[466] rounded-xl object-cover object-center lg:h-[350] lg:w-[400] 2xl:h-[350] 2xl:w-[1000]"
+            className="lg:w-max-lg tablet:order-1 tablet:w-1/2 order-2 w-full rounded-xl object-cover object-center lg:h-[400] 2xl:h-[350]"
             src="/images/Home/home_4.webp"
             alt="home_2"
           />
