@@ -64,7 +64,7 @@ export default function Aside() {
   }, [width, theme]);
 
   return (
-    <aside className="tablet:w-20 bg-sidebar border-b-sidebar-border fixed z-50 flex h-full w-15 flex-col justify-between gap-10 border p-1 py-6 shadow-inner lg:py-10 xl:w-60 xl:px-4">
+    <aside className="tablet:w-20 bg-sidebar border-b-sidebar-border fixed flex h-full w-15 flex-col justify-between gap-10 border p-1 py-6 shadow-inner lg:py-10 xl:w-60 xl:px-4">
       <nav className="text-sidebar-foreground flex flex-col items-center gap-10 xl:items-baseline">
         <Link href="/home" className="mb-5 flex justify-center">
           <Image

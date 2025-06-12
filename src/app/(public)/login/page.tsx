@@ -22,7 +22,7 @@ export default function Page() {
         <ErrorAlert />
       </Suspense>
       <div className="tablet:flex-row mt-10 flex w-full flex-col items-center justify-between gap-12">
-        <section className="bg-card-background border-b-border text-card-foreground w-full max-w-sm rounded-lg border-[0.0001vh] lg:max-w-xl">
+        <section className="w-full max-w-sm rounded-lg lg:max-w-xl">
           <form
             className="flex h-full flex-col gap-4 rounded-xl p-2 shadow-md xl:p-4"
             onSubmit={(e) => e.preventDefault()}
@@ -76,12 +76,7 @@ export default function Page() {
               Log In
             </Button>
 
-            <div className="mt-4 text-center text-sm">
-              <a href="#" className="text-accent-foreground hover:underline">
-                Forgot Password
-              </a>
-            </div>
-            <div className="text-center text-sm">
+            <div className="mt-10 text-center text-sm">
               You don’t have an Account?{' '}
               <Link
                 href="/signUp1"

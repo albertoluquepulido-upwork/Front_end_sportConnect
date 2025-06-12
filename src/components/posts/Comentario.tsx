@@ -3,6 +3,7 @@ import { Heart, MessageCircle } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { getProfile } from '@/lib/profile';
 import { createLike, getLikeComment } from '@/lib/posts';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const Comentario = ({ id, texto, id_post, id_usuario, created_at }: any) => {
   const [like, setLike] = useState(false);
@@ -89,11 +90,15 @@ const Comentario = ({ id, texto, id_post, id_usuario, created_at }: any) => {
       {/* Header */}
       <div className="mb-2 flex items-center justify-between gap-4">
         <div className="flex items-center justify-between gap-4">
-          <img
-            src={usuario.data.avatar || '/icons/logos/avatar.svg'}
-            alt={usuario.data.nombre_usuario}
-            className="h-10 w-10 rounded-full object-cover"
-          />
+          <Avatar className="border-card-foreground h-10 w-10 rounded-full border-2 xl:h-15 xl:w-15">
+            <AvatarImage
+              src={usuario?.data?.avatar}
+              alt={usuario?.data?.nombre_usuario}
+            />
+            <AvatarFallback className="rounded-lg">
+              {usuario?.data?.nombre_usuario}
+            </AvatarFallback>
+          </Avatar>
           <div>
             <p className="font-semibold">{usuario.data.nombre_usuario}</p>
             <p className="tablet:inline-block text-primary/55 hidden text-sm">

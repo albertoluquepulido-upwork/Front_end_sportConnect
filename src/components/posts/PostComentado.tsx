@@ -4,6 +4,7 @@ import { getProfile } from '@/lib/profile';
 
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const PostComentado: React.FC<PostType> = ({
   id,
@@ -49,13 +50,15 @@ const PostComentado: React.FC<PostType> = ({
         onClick={() => router.push(`/profile/${usuario.data.id}`)}
         aria-label={`Ir al perfil del usuario ${id_usuario}`}
       >
-        <Image
-          src={`${usuario.data.avatar || '/icons/logos/avatar.svg'}`}
-          alt={`Usuario ${id_usuario}`}
-          className="h-10 w-10 rounded-full object-cover"
-          width={24}
-          height={24}
-        />
+        <Avatar className="border-card-foreground h-10 w-10 rounded-full border-2 xl:h-15 xl:w-15">
+          <AvatarImage
+            src={usuario?.data?.avatar}
+            alt={usuario?.data?.nombre_usuario}
+          />
+          <AvatarFallback className="rounded-lg">
+            {usuario?.data?.nombre_usuario}
+          </AvatarFallback>
+        </Avatar>
         <div>
           <p className="font-semibold">{usuario.data.nombre_usuario}</p>
           <p className="text-sm text-gray-500">{formattedDate}</p>
@@ -64,9 +67,7 @@ const PostComentado: React.FC<PostType> = ({
 
       {/* Body */}
       <div className="mb-4">
-        <h3 className="text-md text-accent-foreground mb-1 font-bold">
-          {titulo}
-        </h3>
+        <h3 className="text-md mb-1 font-bold">{titulo}</h3>
         <p className="mb-2 text-sm">{texto}</p>
         {imagen && (
           <Image

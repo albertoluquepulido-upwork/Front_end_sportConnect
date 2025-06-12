@@ -7,6 +7,7 @@ import { getLikes, createLike } from '@/lib/posts';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 import { deletePost } from '@/lib/posts';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const Post: React.FC<PostType> = ({
   id,
@@ -111,14 +112,15 @@ const Post: React.FC<PostType> = ({
         aria-label={`Ir al perfil del usuario ${id_usuario}`}
       >
         <div className="mb-2 flex w-full cursor-pointer items-center gap-4">
-          <Image
-            src={`${usuario.data.avatar || '/icons/logos/profile.svg'}`}
-            alt={`Usuario ${id_usuario}`}
-            className="h-10 w-10 rounded-full object-cover"
-            width={100}
-            height={100}
-            priority={true}
-          />
+          <Avatar className="border-card-foreground h-10 w-10 rounded-full border-2 xl:h-15 xl:w-15">
+            <AvatarImage
+              src={usuario?.data?.avatar}
+              alt={usuario?.data?.nombre_usuario}
+            />
+            <AvatarFallback className="rounded-lg">
+              {usuario?.data?.nombre_usuario}
+            </AvatarFallback>
+          </Avatar>
           <div>
             <p className="font-semibold">{usuario.data.nombre_usuario}</p>
             <p className="text-muted-foreground text-sm">{formattedDate}</p>

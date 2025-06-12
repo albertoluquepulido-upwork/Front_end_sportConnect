@@ -58,20 +58,20 @@ export default function Page() {
     >
       <div className="tablet:flex-row mt-10 flex w-full flex-col items-center justify-between gap-12 px-4">
         <section className="w-full max-w-sm lg:max-w-xl">
-          <section className="mb-4 w-full">
+          <section className="mb-10 w-full">
             <h2 className="sr-only">Steps</h2>
 
             <div>
               <p className="text-foreground text-xs font-medium">2/2 - Step</p>
 
               <div className="mt-4 overflow-hidden rounded-full bg-gray-200">
-                <div className="bg-primary/70 h-2 w-2/2 rounded-full"></div>
+                <div className="bg-primary/100 h-2 w-2/2 rounded-full"></div>
               </div>
             </div>
           </section>
           <form
             onSubmit={handleSubmit}
-            className="text-foreground flex flex-col gap-4"
+            className="flex h-full flex-col gap-4 rounded-xl p-2 shadow-md xl:p-4"
           >
             <fieldset className="flex flex-col gap-4">
               <legend className="mb-4 text-3xl font-bold">Register</legend>
@@ -84,7 +84,7 @@ export default function Page() {
                 id="name"
                 name="name"
                 onChange={(e) => setName(e.target.value)}
-                className={` ${errorEmail ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={` ${errorEmail ? 'border-2 border-red-500' : ''} `}
               />
 
               <Label htmlFor="surname" className="mt-2 text-sm font-medium">
@@ -95,7 +95,7 @@ export default function Page() {
                 id="surname"
                 name="surname"
                 onChange={(e) => setSurname(e.target.value)}
-                className={` ${error || errorContrasena ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={` ${error || errorContrasena ? 'border-2 border-red-500' : ''}`}
               />
 
               <Label htmlFor="username" className="mt-2 text-sm font-medium">
@@ -106,24 +106,22 @@ export default function Page() {
                 id="username"
                 name="username"
                 onChange={(e) => setUserName(e.target.value)}
-                className={`${error ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={`${error ? 'border-2 border-red-500' : ''}`}
               />
             </fieldset>
 
             <Input
               type="submit"
               value="Register"
-              className="bg-primary text-primary-foreground"
+              className="bg-primary text-primary-foreground hover:cursor-pointer"
             />
 
-            <div className="mt-4 text-center text-sm">
-              <a href="#" className="text-primary hover:underline">
-                Forgot Password
-              </a>
-            </div>
             <div className="text-center text-sm">
               Already have an account?{' '}
-              <Link href="/login" className="text-primary hover:underline">
+              <Link
+                href="/login"
+                className="text-accent-foreground hover:underline"
+              >
                 Log in
               </Link>
             </div>

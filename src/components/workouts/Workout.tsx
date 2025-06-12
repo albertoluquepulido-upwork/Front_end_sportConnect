@@ -39,6 +39,7 @@ const Workout = ({
   ejercicios,
   created_at,
   propietario,
+  onDelete,
 }: any) => {
   const router = useRouter();
 
@@ -48,6 +49,7 @@ const Workout = ({
 
   const handleDelete = async () => {
     await deleteWorkout(id);
+    onDelete(id);
   };
 
   return (

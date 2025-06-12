@@ -13,7 +13,7 @@ import {
 } from '@/lib/profile';
 import { getWorkoutsByUserId } from '@/lib/WorkoutRequests';
 
-import { notFound, redirect, useRouter } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { useParams } from 'next/navigation';
 
 import { ChartRadarGridCircle } from '@/components/charts/chart1';
@@ -23,7 +23,7 @@ import { withAuth } from '@/components/auth/withAuth';
 
 import { GetResponseUsuario, PostType, SetType } from '@/types/Types';
 import { toast } from 'sonner';
-import { ChartColumnBig, DumbbellIcon } from 'lucide-react';
+import { ChartColumnBig, Clipboard, DumbbellIcon, Lock } from 'lucide-react';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -74,7 +74,6 @@ function Profile() {
 
   const searchParams = useParams();
 
-  const router = useRouter();
   const [dataChart1, setDataChart1] = useState([
     { muscle: 'arms', sets: 0 },
     { muscle: 'chest', sets: 0 },
@@ -154,7 +153,7 @@ function Profile() {
     };
 
     fetchUsuario();
-  }, [followers, searchParams.slug, seguido]);
+  }, [followers, seguido]);
 
   useEffect(() => {
     const groupedReps = {
@@ -260,6 +259,13 @@ function Profile() {
     }
   }
 
+  const handleDeleteWorkout = (id: number) => {
+    setWorkouts((prev) => ({
+      ...prev,
+      data: prev.data.filter((w: any) => w.id !== id),
+    }));
+  };
+
   console.log(posts);
 
   // @ts-ignore
@@ -274,7 +280,9 @@ function Profile() {
                   src={usuario?.data?.avatar}
                   alt={usuario?.data?.nombre_usuario}
                 />
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                <AvatarFallback className="rounded-lg">
+                  {usuario?.data?.nombre_usuario}
+                </AvatarFallback>
               </Avatar>
             </section>
             <h1 className="text-lg font-bold xl:text-2xl">
@@ -325,11 +333,7 @@ function Profile() {
           //@ts-ignore
           usuario.data.propietario === false ? (
             <section className="fondo-entrenamientos">
-              <img
-                src="/icons/lock.svg"
-                alt="Logo"
-                className="h-8 w-8 xl:h-12 xl:w-12"
-              />
+              <Lock />
               <h3 className="font-semibold xl:text-[17pt]">
                 This user is private
               </h3>
@@ -361,30 +365,29 @@ function Profile() {
                 </section>
               )}
 
-              {
-                //@ts-ignore
-                workouts.data.length === 0 ? (
-                  <section className="fondo-entrenamientos">
-                    <DumbbellIcon className="h-12 w-12 xl:h-16 xl:w-16"></DumbbellIcon>
-                    <h3 className="font-semibold xl:text-[17pt]">Bad news!</h3>
-                    <p className="text-xs text-gray-400 xl:text-[12pt]">
-                      This user hasn't created a workout yet!
-                    </p>
-                  </section>
-                ) : (
-                  <Tabs defaultValue="workout">
-                    <TabsList className="bg-primary/20 border-b-card justify-between">
-                      <TabsTrigger value="workout" className="w-full">
-                        Workouts
-                      </TabsTrigger>
-                      <TabsTrigger value="posts" className="w-full">
-                        Posts
-                      </TabsTrigger>
-                    </TabsList>
-                    <TabsContent
-                      value="workout"
-                      className="fondo-entrenamientos"
-                    >
+              <Tabs defaultValue="workout">
+                <TabsList className="bg-primary/20 border-b-card justify-between">
+                  <TabsTrigger value="workout" className="w-full">
+                    Workouts
+                  </TabsTrigger>
+                  <TabsTrigger value="posts" className="w-full">
+                    Posts
+                  </TabsTrigger>
+                </TabsList>
+                <TabsContent value="workout" className="fondo-entrenamientos">
+                  {
+                    //@ts-ignore
+                    workouts.data.length === 0 ? (
+                      <section className="flex w-full flex-col items-center justify-center gap-5">
+                        <DumbbellIcon className="h-12 w-12 xl:h-16 xl:w-16" />
+                        <h3 className="font-semibold xl:text-[17pt]">
+                          Bad news!
+                        </h3>
+                        <p className="text-xs text-gray-400 xl:text-[12pt]">
+                          This user hasn't created a workout yet!
+                        </p>
+                      </section>
+                    ) : (
                       <section className="flex w-full flex-col gap-5 xl:gap-10">
                         <h2 className="mt-5 items-start text-[12pt] font-bold xl:text-[19pt]">
                           {usuario?.data?.nombre_usuario} Workouts
@@ -392,6 +395,8 @@ function Profile() {
                         {workouts.data.map((entrenamiento, index) => (
                           <Workout
                             key={index}
+                            //@ts-ignore
+                            id={entrenamiento.id}
                             //@ts-ignore
                             nombre={entrenamiento.nombre}
                             //@ts-ignore
@@ -401,11 +406,27 @@ function Profile() {
                             //@ts-ignore
                             ejercicios={entrenamiento.ejercicios}
                             propietario={usuario?.data?.propietario}
+                            onDelete={handleDeleteWorkout}
                           />
                         ))}
                       </section>
-                    </TabsContent>
-                    <TabsContent value={'posts'}>
+                    )
+                  }
+                </TabsContent>
+                <TabsContent value={'posts'}>
+                  {
+                    //@ts-ignore
+                    posts.length === 0 ? (
+                      <section className="fondo-entrenamientos">
+                        <Clipboard className="h-12 w-12"></Clipboard>
+                        <h3 className="font-semibold xl:text-[17pt]">
+                          Bad news!
+                        </h3>
+                        <p className="text-xs text-gray-400 xl:text-[12pt]">
+                          This user hasn't posted anything yet!
+                        </p>
+                      </section>
+                    ) : (
                       <section className="mt-5 flex w-full flex-col gap-2 xl:gap-5">
                         <h2 className="items-start text-[12pt] font-bold xl:text-[19pt]">
                           {usuario?.data?.nombre_usuario} Posts
@@ -418,10 +439,10 @@ function Profile() {
                           />
                         ))}
                       </section>
-                    </TabsContent>
-                  </Tabs>
-                )
-              }
+                    )
+                  }
+                </TabsContent>
+              </Tabs>
             </section>
           )
         }

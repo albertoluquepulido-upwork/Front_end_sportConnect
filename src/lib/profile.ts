@@ -69,7 +69,6 @@ export async function unFollow(id: number) {
 
 export async function updateUser(data: any) {
   try {
-    const idUsuario = localStorage.getItem('idUsuario');
     const formData = new FormData();
 
     if (data.nombre_usuario)
@@ -79,16 +78,23 @@ export async function updateUser(data: any) {
     if (data.email) formData.append('email', data.email);
     if (data.avatar) formData.append('avatar', data.avatar);
 
+    const response = await api.post(`/api/usuarios/update`, formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+
+    return response.data;
+  } catch (e) {
+    console.error('Error updating user:', e);
+    throw e;
+  }
+}
+
+export async function updateVisibilidad(data: any) {
+  try {
     console.log(data);
-    const response = await api.post(
-      `/api/usuarios/update/${idUsuario}`,
-      formData,
-      {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      }
-    );
+    const response = await api.post(`/api/usuarios/update`, data);
 
     return response.data;
   } catch (e) {

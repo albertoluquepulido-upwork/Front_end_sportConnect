@@ -76,11 +76,14 @@ export default function Page() {
               <p className="text-foreground text-xs font-medium">1/2 - Step</p>
 
               <div className="mt-4 overflow-hidden rounded-full bg-gray-200">
-                <div className="bg-primary/50 h-2 w-1/2 rounded-full"></div>
+                <div className="bg-primary/90 h-2 w-1/2 rounded-full"></div>
               </div>
             </div>
           </div>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form
+            onSubmit={handleSubmit}
+            className="flex h-full flex-col gap-4 rounded-xl p-2 shadow-md xl:p-4"
+          >
             <fieldset className="flex flex-col gap-4">
               <legend className="mb-5 text-3xl font-bold">Register</legend>
 
@@ -92,7 +95,7 @@ export default function Page() {
                 id="email"
                 name="email"
                 onChange={(e) => setEmail(e.target.value)}
-                className={`${errorEmail ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={`${errorEmail ? 'border-2 border-red-500' : ''}`}
               />
               {errorEmail && (
                 <div className="text-sm text-red-500">Correo inválido</div>
@@ -106,7 +109,7 @@ export default function Page() {
                 id="contrasena"
                 name="contrasena"
                 onChange={(e) => setContrasena(e.target.value)}
-                className={` ${error || errorContrasena ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={` ${error || errorContrasena ? 'border-2 border-red-500' : ''}`}
               />
               {errorContrasena && (
                 <div className="text-sm text-red-500">
@@ -126,7 +129,7 @@ export default function Page() {
                 id="confirContrasena"
                 name="confirContrasena"
                 onChange={(e) => setConfirContrasena(e.target.value)}
-                className={` ${error ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                className={` ${error ? 'border-2 border-red-500' : ''}`}
               />
               {error && (
                 <div className="text-sm text-red-500">
@@ -138,17 +141,15 @@ export default function Page() {
             <Input
               type="submit"
               value="Next Step"
-              className="bg-primary text-primary-foreground"
+              className="bg-primary text-primary-foreground hover:cursor-pointer"
             />
 
-            <div className="mt-4 text-center text-sm">
-              <a href="#" className="text-primary hover:underline">
-                Forgot Password
-              </a>
-            </div>
             <div className="text-foreground text-center text-sm">
               Already have an account?{' '}
-              <Link href="/login" className="text-primary hover:underline">
+              <Link
+                href="/login"
+                className="text-accent-foreground hover:underline"
+              >
                 Log In
               </Link>
             </div>

@@ -14,10 +14,10 @@ const Footer = () => {
               <img src="/icons/facebook.svg" alt="Facebook" />
             </a>
             <a href="">
-              <img src="/icons/Vector-1.svg" alt="Facebook" />
+              <img src="/icons/Vector-1.svg" alt="Instagram" />
             </a>
             <a href="">
-              <img src="/icons/Vector.svg" alt="Facebook" />
+              <img src="/icons/Vector.svg" alt="Twitter" />
             </a>
           </div>
         </section>

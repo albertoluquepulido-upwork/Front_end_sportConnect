@@ -6,6 +6,7 @@ import Workout from '@/components/workouts/Workout';
 import { useRouter } from 'next/navigation';
 import { withAuth } from '@/components/auth/withAuth';
 import { Button } from '@/components/ui/button';
+import { Dumbbell } from 'lucide-react';
 
 function Workouts() {
   const [entrenamientos, setEntrenamientos] = useState({ data: [] });
@@ -59,11 +60,7 @@ function Workouts() {
           //@ts-ignore
           entrenamientos.data.length === 0 ? (
             <section className="fondo-entrenamientos">
-              <img
-                src="/icons/logos/dumbbell.svg"
-                alt="Logo"
-                className="xl:h-15 xl:w-15"
-              />
+              <Dumbbell className="h-12 w-12 xl:h-16 xl:w-16" />
               <h3 className="font-semibold xl:text-[17pt]">Get Started!</h3>
               <p className="text-xs text-gray-400 xl:text-[12pt]">
                 You haven created a workout yet!
