@@ -33,12 +33,14 @@ export default function Aside() {
   const [logoSrc, setLogoSrc] = useState<string>('/icons/logos/sin_fondo.svg');
   const [nombreUsuario, setNombreUsuario] = useState<string>();
   const [avatar, setAvatar] = useState<string>('icons/logos/avatar.svg');
+  const [email, setEmail] = useState<string | null>(null);
   const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const storedId = localStorage.getItem('idUsuario');
     const storedNombreUsuario = localStorage.getItem('nombreUsuario');
     const storedAvatar = localStorage.getItem('avatar');
+    const storedEmail = localStorage.getItem('email');
 
     if (storedId) {
       setIdUsuario(storedId);
@@ -50,6 +52,10 @@ export default function Aside() {
 
     if (storedAvatar) {
       setAvatar(storedAvatar);
+    }
+
+    if (storedEmail) {
+      setEmail(storedEmail);
     }
 
     setLogoSrc(
@@ -115,9 +121,7 @@ export default function Aside() {
             </Avatar>
             <div className="hidden flex-1 text-left text-sm leading-tight xl:grid">
               <span className="truncate font-medium">{nombreUsuario}</span>
-              <span className="truncate text-xs">
-                {'alex.coronetas@gmail.com'}
-              </span>
+              <span className="truncate text-xs">{email}</span>
             </div>
             <ChevronsUpDown className="ml-auto hidden size-4 xl:block" />
           </div>
@@ -136,9 +140,7 @@ export default function Aside() {
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{nombreUsuario}</span>
-                <span className="truncate text-xs">
-                  {'Alex.coronetas@gmail.com'}
-                </span>
+                <span className="truncate text-xs">{email}</span>
               </div>
             </div>
           </DropdownMenuLabel>

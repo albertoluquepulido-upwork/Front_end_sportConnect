@@ -123,15 +123,16 @@ export function EditProfile() {
         return;
       }
     }
-    await updateUser(data);
 
-    toast('You submitted the following values', {
-      description: (
-        <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-          <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
-    });
+    try {
+      await updateUser(data);
+    } catch (error) {
+      console.warn('Error updating profile:', error);
+      toast.error('Failed to update profile');
+      return;
+    }
+
+    toast.success('You have updated your profile with success!');
   };
 
   return (
@@ -240,7 +241,9 @@ export function EditProfile() {
             )}
 
             <SheetFooter className="p-0">
-              <Button type="submit">Save changes</Button>
+              <SheetClose asChild>
+                <Button type="submit">Save changes</Button>
+              </SheetClose>
               <SheetClose asChild>
                 <Button variant="outline">Close</Button>
               </SheetClose>

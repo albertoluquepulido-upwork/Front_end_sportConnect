@@ -20,7 +20,6 @@ import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -28,7 +27,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import React from 'react';
-import { changePassword, updateUser } from '@/lib/profile';
+import { changePassword } from '@/lib/profile';
 
 const FormSchema = z.object({
   old_password: z
@@ -67,15 +66,17 @@ export function EditSecurity() {
       new_password: data.new_password,
     };
 
-    await changePassword(formatedData);
+    try {
+      await changePassword(formatedData);
+    } catch (error) {
+      console.warn(error);
+      toast.error(
+        'There was an error changing your password. Please check your current password and try again.'
+      );
+      return;
+    }
 
-    toast('You submitted the following values', {
-      description: (
-        <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-          <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
-    });
+    toast.success('You have successfully changed your password');
   };
 
   return (
@@ -147,7 +148,9 @@ export function EditSecurity() {
               )}
             />
             <SheetFooter className="p-0">
-              <Button type="submit">Save changes</Button>
+              <SheetClose asChild>
+                <Button type="submit">Save changes</Button>
+              </SheetClose>
               <SheetClose asChild>
                 <Button variant="outline">Close</Button>
               </SheetClose>

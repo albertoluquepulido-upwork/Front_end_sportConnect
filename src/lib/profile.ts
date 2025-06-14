@@ -104,13 +104,7 @@ export async function updateVisibilidad(data: any) {
 }
 
 export async function changePassword(data: any) {
-  try {
-    console.log(data);
-    const response = await api.post(`/api/usuarios/changePassword`, data);
+  const response = await api.post(`/api/usuarios/changePassword`, data);
 
-    return response.data;
-  } catch (e) {
-    console.error('Error updating password:', e);
-    throw e;
-  }
+  return response.data;
 }

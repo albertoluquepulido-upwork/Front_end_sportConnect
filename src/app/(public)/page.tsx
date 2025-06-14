@@ -38,7 +38,7 @@ export default function Home() {
             </ul>
           </article>
           <img
-            className="lg:w-max-lg tablet:order-1 tablet:w-1/2 order-2 w-full rounded-xl object-cover object-center lg:h-[400] 2xl:h-[350]"
+            className="lg:w-max-lg tablet:order-1 tablet:w-1/2 order-2 h-100 w-full rounded-xl object-cover object-center lg:h-[400] 2xl:h-[350]"
             src="/images/Home/home_2.webp"
             alt="home_4"
           />

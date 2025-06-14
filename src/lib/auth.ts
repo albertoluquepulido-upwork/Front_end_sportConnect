@@ -21,6 +21,7 @@ export const login = async (email: string, password: string) => {
     localStorage.setItem('idUsuario', response.data.user.id);
     localStorage.setItem('nombreUsuario', response.data.user.nombre_usuario);
     localStorage.setItem('avatar', response.data.user.avatar);
+    localStorage.setItem('email', response.data.user.email);
 
     return response;
   } catch (error) {

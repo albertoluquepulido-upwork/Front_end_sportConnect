@@ -101,7 +101,7 @@ const Comentario = ({ id, texto, id_post, id_usuario, created_at }: any) => {
           </Avatar>
           <div>
             <p className="font-semibold">{usuario.data.nombre_usuario}</p>
-            <p className="tablet:inline-block text-primary/55 hidden text-sm">
+            <p className="tablet:inline-block text-muted-foreground hidden text-sm">
               {formattedDate}
             </p>
           </div>
